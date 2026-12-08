@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FundCompare — Compare Smart. Understand Better.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'emerald-accent': '#10B981',
+            'cyan-accent': '#06B6D4',
+            'canvas-bg': '#0B0F19',
+            'primary': '#10B981',
+            'on-primary': '#002113',
+            'primary-container': '#003824',
+            'on-primary-container': '#6FFBBE',
+            'secondary': '#06B6D4',
+            'on-secondary': '#001F26',
+            'secondary-container': '#003640',
+            'on-secondary-container': '#ACEDFF',
+            'surface': '#0B0F19',
+            'on-surface': '#EEF0FF',
+            'on-surface-variant': '#A8ABB9',
+            'surface-container-low': '#121726',
+            'surface-container': '#171B26',
+            'surface-container-high': '#222736',
+            'surface-container-highest': '#2C303B',
+            'outline': '#5A5E6A',
+            'outline-variant': '#2C303B',
+            'success': '#4EDEA3',
+            'on-success': '#002113',
+            'success-container': '#003824',
+            'on-success-container': '#6FFBBE',
+            'warning': '#F59E0B',
+            'on-warning': '#171B26',
+            'warning-container': '#3A2506',
+            'on-warning-container': '#FDE68A',
+            'error': '#FF897D',
+            'on-error': '#410002',
+            'error-container': '#690005',
+            'on-error-container': '#FFDAD6',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '40px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Afacad Flux"', 'sans-serif'],
+            'headline': ['"Afacad Flux"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+            'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes fcFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fcBarReveal {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .fc-enter {
+      animation: fcFadeUp 220ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .fc-bar-grow {
+      transform-origin: left;
+      animation: fcBarReveal 380ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .fc-enter,
+      .fc-bar-grow {
+        animation: none !important;
+      }
+    }
+
+    .fc-bg-theme {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(11, 15, 25, 0.25) 0%, rgba(11, 15, 25, 0.78) 100%),
+        url('/static/bg-theme.jpg'),
+        url('bg-theme.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.24;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-surface text-on-surface font-body antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+  <div class="fc-bg-theme" aria-hidden="true"></div>
+  <div class="min-h-screen flex flex-col relative z-10">
+
+    <!-- Top Navigation & Data Freshness Status Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface/90 backdrop-blur-md">
+      <div
+        class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Logo & Name -->
+        <div class="flex items-center gap-gutter-sm">
+          <div
+            class="w-9 h-9 rounded bg-primary-container border border-primary/40 flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="12" width="4" height="9" rx="1" fill="#10B981"></rect>
+              <rect x="10" y="7" width="4" height="14" rx="1" fill="#06B6D4"></rect>
+              <rect x="17" y="3" width="4" height="18" rx="1" fill="#6FFBBE"></rect>
+            </svg>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg"
+              class="font-headline text-title-lg text-on-surface tracking-tight block leading-none">FundCompare</span>
+            <span data-design-text-token="label-md"
+              class="font-label text-label-md text-primary block mt-gutter-xs">Compare Smart. Understand Better.</span>
+          </div>
+        </div>
+
+        <!-- Top Section Navigation Buttons (Matching Image 1 Button Design) -->
+        <nav aria-label="Quick section navigation" class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="#hero-heading"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">search</span>
+            <span>Query</span>
+          </a>
+          <a href="#fund-selector-heading"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">view_module</span>
+            <span>Fund Selector</span>
+          </a>
+          <a href="#comparison-section"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">compare_arrows</span>
+            <span>Comparison &amp; Charts</span>
+          </a>
+          <a href="#ai-answer-section"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">smart_toy</span>
+            <span>Grounded AI &amp; Agent</span>
+          </a>
+          <a href="#scheduler-heading"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schedule</span>
+            <span>Scheduler</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Hero Intro & Section 1: Search & Natural Language Query Box -->
+      <section aria-labelledby="hero-heading"
+        class="fc-enter rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-3xl">
+          <h1 id="hero-heading" data-design-text-token="display-lg"
+            class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Compare Smart. Understand Better.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Compare 2 or 3 mutual funds side by side using verified Groww financial data. Educational decision-support
+            only — no investment advice.
+          </p>
+        </div>
+
+        <!-- Section 1: Search & NL Query Input -->
+        <form id="nl-query-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field"
+              data-component-variant="with-icon" class="flex-1 flex flex-col">
+              <span class="sr-only">Ask a comparison question</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true"
+                  class="material-symbols-outlined text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+                <input id="nl-query-input" type="search"
+                  placeholder="Ask a comparison question (e.g., 'Compare HDFC Defence Fund and HDFC Mid Cap Fund 3-year returns')..."
+                  class="w-full rounded bg-surface-container-low border border-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+            </label>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <!-- COMPONENT: button-primary -->
+              <button id="compare-ask-btn" data-component-id="button-primary" data-component-type="button"
+                data-component-variant="primary" type="submit" aria-busy="false"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-success transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60">
+                <span id="compare-ask-icon" class="material-symbols-outlined text-title-md"
+                  aria-hidden="true">auto_awesome</span>
+                <span id="compare-ask-text" data-design-text-token="label-lg">Compare / Ask</span>
+              </button>
+
+              <button id="clear-btn" type="button"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-label-lg text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick-click Example Prompt Pills -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Example comparison prompts">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Try
+              asking:</span>
+            <button type="button"
+              class="prompt-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"
+              data-prompt="Compare HDFC Defence Fund and HDFC Equity Fund">
+              <span data-design-text-token="label-md">Compare HDFC Defence Fund and HDFC Equity Fund</span>
+            </button>
+            <button type="button"
+              class="prompt-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"
+              data-prompt="Show the difference in expense ratios">
+              <span data-design-text-token="label-md">Show the difference in expense ratios</span>
+            </button>
+            <button type="button"
+              class="prompt-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"
+              data-prompt="Compare their risk levels and minimum SIP">
+              <span data-design-text-token="label-md">Compare their risk levels and minimum SIP</span>
+            </button>
+            <button type="button"
+              class="prompt-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"
+              data-prompt="Show the top 5 holdings of each fund">
+              <span data-design-text-token="label-md">Show the top 5 holdings of each fund</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Section 2: 5 Selectable Mutual Fund Cards (Select Min 2, Max 3) -->
+      <section aria-labelledby="fund-selector-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h2 id="fund-selector-heading" data-design-text-token="headline-lg"
+              class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+              Select Mutual Funds to Compare
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Choose between 2 and 3 verified Groww schemes. Currently <span id="selection-count"
+                class="font-mono text-mono-md text-primary tabular-nums">0</span> of 3 selected (<span
+                id="loaded-funds-badge" class="font-mono text-mono-sm text-secondary">Loading...</span>).
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="selection-hint" data-design-text-token="body-sm"
+              class="font-body text-body-sm text-warning hidden" role="status"></span>
+            <button id="compare-selected-btn" data-component-id="button-primary" data-component-type="button"
+              data-component-variant="primary" type="button" aria-busy="false"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-success transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+              <span data-design-text-token="label-lg">Compare Selected Funds</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="fund-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Cards populated and synchronized from /api/funds -->
+        </div>
+
+        <!-- Add Custom Groww Dataset Link -->
+        <div
+          class="rounded-md bg-surface-container-low/90 border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">add_link</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Add Custom Groww
+                Fund Dataset Link</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Add any Groww
+              mutual fund URL beyond the default 5 links to fill Slot 5 or expand the dataset</span>
+          </div>
+          <form id="add-link-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <label class="flex-1 flex flex-col">
+              <span class="sr-only">Groww mutual fund URL</span>
+              <input id="custom-fund-url-input" type="url"
+                placeholder="https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth"
+                class="w-full rounded bg-surface-container border border-outline-variant px-gutter-md py-gutter-xs text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+            </label>
+            <button id="add-link-btn" type="submit" aria-busy="false"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors shrink-0 disabled:opacity-60">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+              <span id="add-link-btn-text">Add Groww Link</span>
+            </button>
+          </form>
+          <p id="add-link-status" class="hidden font-body text-body-sm" role="status"></p>
+        </div>
+      </section>
+
+      <!-- Guardrail / No-Results Alert Panel (Hidden unless triggered) -->
+      <section id="no-results-panel"
+        class="hidden rounded-md bg-warning-container/40 border border-warning/50 p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md"
+        role="alert">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-warning text-headline-md shrink-0"
+            aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="no-results-title" data-design-text-token="title-md"
+              class="font-title text-title-md text-on-warning-container">Query Guardrail Notice</h2>
+            <p id="no-results-message" data-design-text-token="body-md"
+              class="font-body text-body-md text-on-surface break-words"></p>
+          </div>
+        </div>
+        <button id="no-results-recovery-btn" type="button"
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-primary hover:text-primary transition-colors shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+          <span>Reset to Loaded Funds</span>
+        </button>
+      </section>
+
+      <!-- Section 3: Side-by-Side Comparison Dashboard & Charts -->
+      <section id="comparison-section" aria-labelledby="comparison-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="comparison-heading" data-design-text-token="headline-lg"
+              class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+              Side-by-Side Comparison Dashboard
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Structured Groww scheme metrics with automated Python-computed deltas.
+            </p>
+          </div>
+          <span id="comparison-asof-badge" data-design-text-token="mono-sm"
+            class="font-mono text-mono-sm text-secondary px-gutter-sm py-gutter-xs rounded-full bg-secondary-container/40 border border-secondary/30 tabular-nums">
+            Source: Groww • Loading...
+          </span>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="w-full overflow-x-auto">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard"
+            class="w-full min-w-[680px] rounded-md border border-outline-variant bg-surface-container/80 backdrop-blur-md overflow-hidden">
+            <table id="comparison-table" class="w-full text-left border-collapse">
+              <thead id="comparison-thead" class="bg-surface-container-high border-b border-outline-variant"></thead>
+              <tbody id="comparison-tbody" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Bar Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Chart 1: 1Y / 3Y / 5Y Returns Comparison -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">1Y / 3Y / 5Y
+                  Returns Comparison</h3>
+                <p id="returns-chart-subtitle" data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-on-surface-variant">Annualized Returns (%) • Verified Groww Data
+                </p>
+              </div>
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-primary px-gutter-sm py-gutter-xs rounded-full bg-primary-container/50 border border-primary/30">Returns
+                (%)</span>
+            </header>
+            <div id="returns-chart-legend" class="flex flex-wrap items-center gap-gutter-md"></div>
+            <div id="returns-chart-body" class="flex flex-col gap-gutter-md flex-1 justify-center"></div>
+          </article>
+
+          <!-- Chart 2: Expense Ratio (%) Comparison -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Expense Ratio (%)
+                  Comparison</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Total Expense
+                  Ratio (Direct Plan) • Lower ratio = lower annual fee</p>
+              </div>
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-secondary px-gutter-sm py-gutter-xs rounded-full bg-secondary-container/50 border border-secondary/30">TER
+                (%)</span>
+            </header>
+            <div id="expense-chart-body" class="flex flex-col gap-gutter-lg flex-1 justify-center"></div>
+          </article>
+        </div>
+
+        <!-- Expandable Top 5 Holdings Cards -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="headline-lg"
+              class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">Top 5
+              Holdings per
+              Selected Fund</h3>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Expand each
+              fund card to inspect Company, Sector, and Corpus %</span>
+          </div>
+          <div id="holdings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-start">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Example Question & Grounded AI Answer Card -->
+      <section id="ai-answer-section" aria-labelledby="ai-answer-heading" class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-ai-summary" data-component-type="card" data-component-variant="elevated"
+          class="bg-surface-container/80 backdrop-blur-md border border-secondary/40 rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          <header
+            class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-headline-md"
+                aria-hidden="true">psychology</span>
+              <div>
+                <h2 id="ai-answer-heading" data-design-text-token="headline-lg"
+                  class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+                  Grounded AI Answer</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Neutral,
+                  factual summary — zero investment recommendations</p>
+              </div>
+            </div>
+            <span id="ai-status-pill" data-design-text-token="label-md"
+              class="font-label text-label-md text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full bg-secondary-container border border-secondary/40">
+              Verified Facts Only
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-secondary block mb-gutter-xs">Comparison Question</span>
+              <p id="ai-question-text" data-design-text-token="title-md"
+                class="font-title text-title-md text-on-surface break-words">
+                Select funds or enter a question above to generate a grounded comparison.
+              </p>
+            </div>
+
+            <div class="rounded bg-surface-container-low/60 border border-outline-variant px-gutter-md py-gutter-md">
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-primary block mb-gutter-xs">Grounded Summary</span>
+              <div id="ai-answer-text" data-design-text-token="body-lg"
+                class="font-body text-body-lg text-on-surface text-pretty break-words space-y-2">
+                Loading verified Groww fund comparison...
+              </div>
+            </div>
+
+            <div id="ai-sources-bar" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs"></div>
+
+            <div
+              class="rounded bg-warning-container/25 border border-warning/40 px-gutter-md py-gutter-sm flex items-start gap-gutter-xs">
+              <span class="material-symbols-outlined text-warning text-body-md shrink-0 mt-0.5"
+                aria-hidden="true">info</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                <strong class="text-on-warning-container">Important Disclaimer:</strong> We are suggesting the fund
+                based strictly on loaded Groww metrics matching your question, but we are not advising you to buy them.
+                Not investment advice.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Agentic AI Interactive Q&A Assistant -->
+        <article id="agentic-ai-section" data-component-id="card-agentic-ai" data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-surface-container/80 backdrop-blur-md border border-primary/40 rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          <header
+            class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">smart_toy</span>
+              <div>
+                <h2 id="agentic-ai-heading" data-design-text-token="headline-lg"
+                  class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+                  FundCompare Agentic AI Assistant</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Multi-step
+                  tool-calling Q&amp;A across all 4 loaded Groww schemes — ask about metrics, holdings, risk, or
+                  matching fund suggestions</p>
+              </div>
+            </div>
+            <span id="agent-model-pill" data-design-text-token="label-md"
+              class="font-label text-label-md text-on-primary-container px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-primary/40">
+              Tool-Calling Agent Ready
+            </span>
+          </header>
+
+          <div id="agent-messages" class="flex flex-col gap-gutter-sm max-h-[380px] overflow-y-auto pr-1">
+            <div class="rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+              <span class="font-label text-label-sm text-primary block mb-gutter-xs">FundCompare AI Agent</span>
+              <p class="font-body text-body-md text-on-surface">
+                Ask me anything about the loaded Groww funds — for example: single-fund NAV &amp; holdings, lowest
+                expense ratio fund suggestions, Moderate risk options, or follow-up metric questions. We are suggesting
+                matching funds from verified data, not advising you to buy them.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Agentic AI example questions">
+            <span class="font-label text-label-md text-on-surface-variant mr-1">Ask the Agent:</span>
+            <button type="button"
+              class="agent-pill px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
+              data-question="Suggest a loaded fund with the lowest expense ratio">
+              Suggest lowest expense ratio fund
+            </button>
+            <button type="button"
+              class="agent-pill px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
+              data-question="Which loaded fund carries Moderate risk and what are its returns?">
+              Moderate risk fund &amp; returns
+            </button>
+            <button type="button"
+              class="agent-pill px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
+              data-question="What are HDFC Defence Fund top holdings, fund manager, and 5-year return?">
+              HDFC Defence holdings &amp; 5Y return
+            </button>
+            <button type="button"
+              class="agent-pill px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
+              data-question="Why is Mutual Fund 5 unavailable right now?">
+              Slot 5 status
+            </button>
+          </div>
+
+          <form id="agent-query-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <label class="flex-1 flex flex-col">
+              <span class="sr-only">Ask FundCompare AI Agent a question</span>
+              <input id="agent-query-input" type="text"
+                placeholder="Ask any mutual fund question (e.g., 'Suggest a low-fee equity fund' or 'What stocks does HDFC Defence hold?')..."
+                class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+            <button id="agent-ask-btn" type="submit" aria-busy="false"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors shrink-0 disabled:opacity-60">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span id="agent-ask-text">Ask Agent AI</span>
+            </button>
+          </form>
+
+          <p class="font-body text-body-sm text-on-surface-variant border-t border-outline-variant/60 pt-gutter-sm">
+            Disclaimer: We are suggesting the fund from loaded Groww records when matching your criteria, but we are not
+            advising you to buy them. Not investment advice.
+          </p>
+        </article>
+      </section>
+
+      <!-- Section 5: Scheduler & Data Status Strip -->
+      <section aria-labelledby="scheduler-heading"
+        class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+        <div
+          class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <div>
+            <h2 id="scheduler-heading" data-design-text-token="headline-lg"
+              class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+              Scheduler and Data Pipeline Status</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Weekly automated
+              Groww verification and on-demand refresh</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant"
+                aria-hidden="true">schedule</span>
+              <span data-design-text-token="mono-sm" id="sched-last-refresh-label"
+                class="fc-last-refresh-label font-mono text-mono-sm text-on-surface tabular-nums">Last Refresh:
+                Loading...</span>
+            </div>
+
+            <span id="sched-freshness-badge" role="status"
+              class="fc-freshness-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-primary/40">
+              <span class="fc-freshness-icon material-symbols-outlined text-body-md" aria-hidden="true"
+                style="font-variation-settings: 'FILL' 1;">verified</span>
+              <span data-design-text-token="label-md" class="fc-freshness-text font-label text-label-md">Data Freshness:
+                Checking...</span>
+            </span>
+
+            <button id="sched-manual-refresh-btn" type="button" aria-busy="false"
+              class="fc-manual-refresh-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60">
+              <span class="fc-manual-refresh-icon material-symbols-outlined text-title-md text-primary"
+                aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg" class="fc-manual-refresh-text font-label text-label-lg">Manual
+                Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">event_repeat</span>
+            <div>
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-on-surface-variant block">Schedule Cadence</span>
+              <span id="sched-cadence" data-design-text-token="mono-md"
+                class="font-mono text-mono-md text-on-surface tabular-nums">Weekly</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true"
+              style="font-variation-settings: 'FILL' 1;">task_alt</span>
+            <div>
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-on-surface-variant block">Pipeline Health</span>
+              <span id="sched-health" data-design-text-token="mono-md"
+                class="font-mono text-mono-md text-success tabular-nums">Checking...</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg"
+              aria-hidden="true">history</span>
+            <div>
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-on-surface-variant block">Last Successful Refresh</span>
+              <span data-design-text-token="mono-md" id="last-success-ts"
+                class="font-mono text-mono-md text-on-surface tabular-nums">Loading...</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span id="sched-log-icon" class="material-symbols-outlined text-warning text-title-lg"
+              aria-hidden="true">fact_check</span>
+            <div class="min-w-0">
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-on-surface-variant block">Recent Refresh Log</span>
+              <span id="sched-recent-log" data-design-text-token="mono-md"
+                class="font-mono text-mono-md text-on-surface tabular-nums break-words block">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low/60">
+      <div
+        class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">FundCompare &ndash;
+            Mutual Fund Comparison Platform</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            &ldquo;Making mutual fund information easier to understand through transparent, factual, and source-based
+            comparisons.&rdquo;
+          </p>
+        </div>
+        <span data-design-text-token="mono-sm"
+          class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">FundCompare • Groww
+          Verified</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const API_BASE = (() => {
+        if (window.location.protocol === 'file:') return 'http://127.0.0.1:5000';
+        const staticDevPorts = ['5500', '5501', '3000', '5173', '8000', '8080'];
+        if (staticDevPorts.includes(window.location.port)) return 'http://127.0.0.1:5000';
+        return '';
+      })();
+
+      function apiUrl(path) {
+        return `${API_BASE}${path}`;
+      }
+
+      const state = {
+        funds: [],
+        pendingSlots: [],
+        selectedIds: [],
+        lastUpdatedDate: '',
+        expandedHoldings: {},
+        hintTimer: null,
+        agentHistory: [],
+      };
+
+      const gridEl = document.getElementById('fund-cards-grid');
+      const countEl = document.getElementById('selection-count');
+      const loadedBadgeEl = document.getElementById('loaded-funds-badge');
+      const hintEl = document.getElementById('selection-hint');
+      const theadEl = document.getElementById('comparison-thead');
+      const tbodyEl = document.getElementById('comparison-tbody');
+      const returnsLegendEl = document.getElementById('returns-chart-legend');
+      const returnsBodyEl = document.getElementById('returns-chart-body');
+      const returnsSubtitleEl = document.getElementById('returns-chart-subtitle');
+      const expenseBodyEl = document.getElementById('expense-chart-body');
+      const holdingsGridEl = document.getElementById('holdings-grid');
+      const queryInput = document.getElementById('nl-query-input');
+      const aiQuestionEl = document.getElementById('ai-question-text');
+      const aiAnswerEl = document.getElementById('ai-answer-text');
+      const aiSourcesBarEl = document.getElementById('ai-sources-bar');
+      const aiStatusPillEl = document.getElementById('ai-status-pill');
+      const noResultsPanelEl = document.getElementById('no-results-panel');
+      const noResultsTitleEl = document.getElementById('no-results-title');
+      const noResultsMsgEl = document.getElementById('no-results-message');
+      const comparisonAsOfBadgeEl = document.getElementById('comparison-asof-badge');
+      const compareAskBtn = document.getElementById('compare-ask-btn');
+      const compareAskText = document.getElementById('compare-ask-text');
+      const compareSelectedBtn = document.getElementById('compare-selected-btn');
+
+      function escapeHtml(text) {
+        return String(text ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isNotAvailable(val) {
+        if (val === null || val === undefined) return true;
+        const s = String(val).trim().toLowerCase();
+        return s === '' || s === 'not available' || s === 'n/a' || s === 'na' || s === 'none' || s === 'nan';
+      }
+
+      function numOrNull(val) {
+        if (isNotAvailable(val)) return null;
+        const n = Number(String(val).replace(/,/g, '').replace(/%/g, '').trim());
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function formatPctBadge(val) {
+        const n = numOrNull(val);
+        if (n === null) {
+          return '<span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant font-label text-label-md">Not Available</span>';
+        }
+        return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">${n.toFixed(2)}%</span>`;
+      }
+
+      function formatInrBadge(val) {
+        const n = numOrNull(val);
+        if (n === null) {
+          return '<span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant font-label text-label-md">Not Available</span>';
+        }
+        return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INR ${n.toLocaleString('en-IN')}</span>`;
+      }
+
+      function calcDiffPct(selected, key) {
+        const vals = selected.map((f) => numOrNull(f[key]));
+        if (vals.some((v) => v === null)) {
+          return '<span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant font-label text-label-md">Not Available</span>';
+        }
+        if (selected.length === 2) {
+          const diff = vals[0] - vals[1];
+          const sign = diff > 0 ? '+' : '';
+          return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">${sign}${diff.toFixed(2)}%</span>`;
+        }
+        const spread = Math.max(...vals) - Math.min(...vals);
+        return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">Spread: ${spread.toFixed(2)}%</span>`;
+      }
+
+      function calcDiffInr(selected, key) {
+        const vals = selected.map((f) => numOrNull(f[key]));
+        if (vals.some((v) => v === null)) {
+          return '<span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant font-label text-label-md">Not Available</span>';
+        }
+        if (selected.length === 2) {
+          const diff = vals[0] - vals[1];
+          const sign = diff > 0 ? '+' : '';
+          return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">${sign}INR ${diff.toLocaleString('en-IN')}</span>`;
+        }
+        const spread = Math.max(...vals) - Math.min(...vals);
+        return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">Spread: INR ${spread.toLocaleString('en-IN')}</span>`;
+      }
+
+      function parseHoldings(rawHoldings) {
+        if (isNotAvailable(rawHoldings)) return [];
+        return String(rawHoldings)
+          .split(' | ')
+          .slice(0, 5)
+          .map((item) => {
+            const m = item.trim().match(/^(.+?)\s*\(([^)]+)\):\s*([0-9.]+%?)$/);
+            if (m) {
+              const parts = m[2].split(' - ');
+              const sector = parts.length > 1 ? parts.slice(1).join(' - ') : m[2];
+              const corpus = parseFloat(m[3].replace('%', ''));
+              return {
+                company: m[1].trim(),
+                sector: sector.trim(),
+                corpus: Number.isFinite(corpus) ? `${corpus.toFixed(2)}%` : m[3],
+              };
+            }
+            return { company: item.trim(), sector: '—', corpus: '—' };
+          })
+          .filter((h) => h.company);
+      }
+
+      function showHint(msg, isWarning = true) {
+        hintEl.textContent = msg;
+        hintEl.classList.remove('hidden', 'text-warning', 'text-secondary');
+        hintEl.classList.add(isWarning ? 'text-warning' : 'text-secondary');
+        clearTimeout(state.hintTimer);
+        state.hintTimer = setTimeout(() => {
+          hintEl.classList.add('hidden');
+        }, 3200);
+      }
+
+      function showNoResults(title, message) {
+        noResultsTitleEl.textContent = title || 'Guardrail Notice';
+        noResultsMsgEl.textContent = message || 'Unable to process this request with the verified Groww dataset.';
+        noResultsPanelEl.classList.remove('hidden');
+      }
+
+      function hideNoResults() {
+        noResultsPanelEl.classList.add('hidden');
+      }
+
+      function toggleFund(id) {
+        const idx = state.selectedIds.indexOf(id);
+        if (idx >= 0) {
+          if (state.selectedIds.length <= 2) {
+            showHint('Minimum 2 funds required for side-by-side comparison.');
+            return;
+          }
+          state.selectedIds.splice(idx, 1);
+        } else {
+          if (state.selectedIds.length >= 3) {
+            showHint('Maximum 3 funds can be compared side by side.');
+            return;
+          }
+          state.selectedIds.push(id);
+        }
+        renderAll();
+      }
+
+      function renderFundCards() {
+        countEl.textContent = String(state.selectedIds.length);
+        loadedBadgeEl.textContent = `${state.funds.length} of ${state.funds.length + state.pendingSlots.length} Verified Slots Loaded`;
+
+        const activeCardsHtml = state.funds.map((fund) => {
+          const isSelected = state.selectedIds.includes(fund.fund_id);
+          const risk = fund.risk_level || 'Not Available';
+          const riskClasses = risk === 'Moderate'
+            ? 'bg-warning-container text-on-warning-container border-warning/40'
+            : risk.includes('High')
+              ? 'bg-error-container text-on-error-container border-error/40'
+              : 'bg-surface-container-highest text-on-surface-variant border-outline-variant';
+          const cardClasses = isSelected
+            ? 'bg-primary-container/25 backdrop-blur-md border border-primary ring-1 ring-primary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:-translate-y-0.5 active:scale-[0.99] transition-[transform,colors] duration-state-change h-full'
+            : 'bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:border-secondary hover:-translate-y-0.5 active:scale-[0.99] transition-[transform,colors] duration-state-change h-full';
+
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              aria-pressed="${isSelected}"
+              data-fund-id="${escapeHtml(fund.fund_id)}"
+              data-component-id="${isSelected ? 'card-interactive-selected' : 'card-interactive'}"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="fund-card ${cardClasses} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Mutual Fund ${escapeHtml(fund.fund_slot)}</span>
+                    ${fund.is_custom ? '<span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/40 font-label text-label-sm">Custom</span>' : ''}
+                  </div>
+                  <div class="flex items-center gap-1">
+                    ${fund.is_custom ? `<button type="button" data-remove-url="${escapeHtml(fund.source_url)}" class="remove-custom-btn px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant text-label-sm text-error hover:border-error" title="Remove custom Groww fund link">Remove</button>` : ''}
+                    <span class="material-symbols-outlined text-title-lg ${isSelected ? 'text-primary' : 'text-outline'}" aria-hidden="true" style="font-variation-settings: 'FILL' ${isSelected ? 1 : 0};">
+                      ${isSelected ? 'check_box' : 'check_box_outline_blank'}
+                    </span>
+                  </div>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance break-words">${escapeHtml(fund.scheme_name)}</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${escapeHtml(fund.category)} • ${escapeHtml(fund.sub_category)}</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full border font-label text-label-md ${riskClasses}">
+                  Risk: ${escapeHtml(risk)}
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">As of: ${escapeHtml(fund.last_updated_date || fund.nav_date)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const pendingCardsHtml = state.pendingSlots.map((slot) => `
+          <div
+            role="button"
+            tabindex="0"
+            aria-disabled="true"
+            data-pending-slot="${escapeHtml(slot.fund_slot)}"
+            class="pending-fund-card bg-surface-container-low/60 border border-dashed border-warning/40 rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm opacity-80 cursor-not-allowed h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning"
+          >
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Mutual Fund ${escapeHtml(slot.fund_slot)}</span>
+                <span class="material-symbols-outlined text-title-lg text-warning" aria-hidden="true">block</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant text-balance">${escapeHtml(slot.scheme_name)}</h3>
+              <span data-design-text-token="label-md" class="inline-flex items-center self-start gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning/40 font-label text-label-md">
+                ${escapeHtml(slot.status)}
+              </span>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant font-label text-label-md">
+                Not Selectable
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Awaiting unique Groww scheme URL</span>
+            </div>
+          </div>
+        `).join('');
+
+        gridEl.innerHTML = activeCardsHtml + pendingCardsHtml;
+
+        gridEl.querySelectorAll('.fund-card').forEach((el) => {
+          el.addEventListener('click', () => toggleFund(el.dataset.fundId));
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFund(el.dataset.fundId);
+            }
+          });
+        });
+
+        gridEl.querySelectorAll('.remove-custom-btn').forEach((btn) => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const urlToRemove = btn.dataset.removeUrl || '';
+            if (!urlToRemove) return;
+            await handleRemoveCustomLink(urlToRemove);
+          });
+        });
+
+        gridEl.querySelectorAll('.pending-fund-card').forEach((el) => {
+          const warn = () => {
+            showHint(`Mutual Fund ${el.dataset.pendingSlot} duplicates Slot 4. Paste a unique Groww URL below to add one.`);
+            const customInput = document.getElementById('custom-fund-url-input');
+            if (customInput) {
+              customInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              customInput.focus();
+            }
+          };
+          el.addEventListener('click', warn);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              warn();
+            }
+          });
+        });
+      }
+
+      function renderTable(selected) {
+        if (!selected.length) {
+          theadEl.innerHTML = '';
+          tbodyEl.innerHTML = '';
+          return;
+        }
+
+        theadEl.innerHTML = `
+          <tr>
+            <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Metric</span>
+            </th>
+            ${selected.map((f, i) => `
+              <th scope="col" class="px-gutter-md py-gutter-sm ${i === 0 ? 'text-primary' : i === 1 ? 'text-secondary' : 'text-on-primary-container'}">
+                <span data-design-text-token="label-md" class="font-label text-label-md">${escapeHtml(f.fund_name)}</span>
+              </th>
+            `).join('')}
+            <th scope="col" class="px-gutter-md py-gutter-sm text-secondary bg-secondary-container/20">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Calculated Difference (Python)</span>
+            </th>
+          </tr>
+        `;
+
+        const rows = [
+          {
+            label: 'Scheme Name',
+            cells: selected.map((f) => `<span data-design-text-token="title-md" class="font-title text-title-md text-on-surface break-words">${escapeHtml(f.scheme_name)}</span>`),
+            diff: '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">—</span>',
+          },
+          {
+            label: 'Category',
+            cells: selected.map((f) => `<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${escapeHtml(f.category)} (${escapeHtml(f.sub_category)})</span>`),
+            diff: `<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${new Set(selected.map((f) => f.category)).size === 1 ? 'Same Category' : 'Different Categories'}</span>`,
+          },
+          {
+            label: 'NAV (INR)',
+            cells: selected.map((f) => {
+              const nav = numOrNull(f.nav_inr);
+              if (nav === null) return formatInrBadge(null);
+              return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INR ${nav.toFixed(4)}</span><span class="block text-body-sm text-on-surface-variant">${escapeHtml(f.nav_date)}</span>`;
+            }),
+            diff: '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">As of NAV date</span>',
+          },
+          {
+            label: '1-Year Returns (%)',
+            cells: selected.map((f) => formatPctBadge(f.return_1y_pct)),
+            diff: calcDiffPct(selected, 'return_1y_pct'),
+          },
+          {
+            label: '3-Year Returns (%)',
+            cells: selected.map((f) => formatPctBadge(f.return_3y_pct)),
+            diff: calcDiffPct(selected, 'return_3y_pct'),
+          },
+          {
+            label: '5-Year Returns (%)',
+            cells: selected.map((f) => formatPctBadge(f.return_5y_pct)),
+            diff: calcDiffPct(selected, 'return_5y_pct'),
+          },
+          {
+            label: 'Expense Ratio (%)',
+            cells: selected.map((f) => formatPctBadge(f.expense_ratio_pct)),
+            diff: calcDiffPct(selected, 'expense_ratio_pct'),
+          },
+          {
+            label: 'Risk Level',
+            cells: selected.map((f) => {
+              const r = f.risk_level || 'Not Available';
+              const cls = r === 'Moderate'
+                ? 'bg-warning-container text-on-warning-container border-warning/40'
+                : r.includes('High')
+                  ? 'bg-error-container text-on-error-container border-error/40'
+                  : 'bg-surface-container-highest text-on-surface-variant border-outline-variant';
+              return `<span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full border font-label text-label-md ${cls}">${escapeHtml(r)}</span>`;
+            }),
+            diff: `<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${new Set(selected.map((f) => f.risk_level)).size === 1 ? 'Same Risk' : 'Differs'}</span>`,
+          },
+          {
+            label: 'Minimum SIP (INR)',
+            cells: selected.map((f) => formatInrBadge(f.min_sip_inr)),
+            diff: calcDiffInr(selected, 'min_sip_inr'),
+          },
+          {
+            label: 'Minimum Lumpsum (INR)',
+            cells: selected.map((f) => {
+              if (isNotAvailable(f.min_lumpsum_inr)) {
+                return '<span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant font-label text-label-md">Not Available</span>';
+              }
+              return formatInrBadge(f.min_lumpsum_inr);
+            }),
+            diff: calcDiffInr(selected, 'min_lumpsum_inr'),
+          },
+          {
+            label: 'Exit Load',
+            cells: selected.map((f) => `<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant break-words">${escapeHtml(f.exit_load)}</span>`),
+            diff: `<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${new Set(selected.map((f) => f.exit_load)).size === 1 ? 'Same' : 'Differs'}</span>`,
+          },
+          {
+            label: 'AUM (Cr INR)',
+            cells: selected.map((f) => {
+              const aum = numOrNull(f.aum_cr_inr);
+              if (aum === null) return formatInrBadge(null);
+              return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">${aum.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
+            }),
+            diff: (() => {
+              const vals = selected.map((f) => numOrNull(f.aum_cr_inr));
+              if (vals.some((v) => v === null)) {
+                return '<span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant font-label text-label-md">Not Available</span>';
+              }
+              const d = selected.length === 2 ? vals[0] - vals[1] : Math.max(...vals) - Math.min(...vals);
+              const prefix = selected.length === 2 && d > 0 ? '+' : selected.length === 3 ? 'Spread: ' : '';
+              return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">${prefix}${d.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Cr</span>`;
+            })(),
+          },
+          {
+            label: 'Fund Manager',
+            cells: selected.map((f) => `<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface break-words">${escapeHtml(f.fund_manager)}</span>`),
+            diff: '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">—</span>',
+          },
+          {
+            label: 'Groww Source Link',
+            cells: selected.map((f) => `<a href="${escapeHtml(f.source_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-label-md text-secondary hover:text-on-secondary-container underline underline-offset-2"><span data-design-text-token="label-md">Groww Page</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span></a>`),
+            diff: '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Verified</span>',
+          },
+          {
+            label: 'Last Updated Date',
+            cells: selected.map((f) => `<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${escapeHtml(f.last_updated_date)}</span>`),
+            diff: '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Synced</span>',
+          },
+        ];
+
+        tbodyEl.innerHTML = rows.map((row) => `
+          <tr class="hover:bg-surface-container-high/40 transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-sm text-on-surface-variant whitespace-nowrap">
+              <span data-design-text-token="body-md" class="font-body text-body-md">${escapeHtml(row.label)}</span>
+            </td>
+            ${row.cells.map((cell) => `<td class="px-gutter-md py-gutter-sm">${cell}</td>`).join('')}
+            <td class="px-gutter-md py-gutter-sm bg-secondary-container/10">${row.diff}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderCharts(selected) {
+        if (!selected.length) return;
+        const barColors = ['bg-primary', 'bg-secondary', 'bg-on-primary-container'];
+
+        returnsLegendEl.innerHTML = selected.map((f, i) => `
+          <div class="inline-flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-sm ${barColors[i]}" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">${escapeHtml(f.fund_name)}</span>
+          </div>
+        `).join('');
+
+        const periods = [
+          { label: '1Y Return', key: 'return_1y_pct' },
+          { label: '3Y Return', key: 'return_3y_pct' },
+          { label: '5Y Return', key: 'return_5y_pct' },
+        ];
+        const numericReturns = selected.flatMap((f) => [
+          numOrNull(f.return_1y_pct) || 0,
+          numOrNull(f.return_3y_pct) || 0,
+          numOrNull(f.return_5y_pct) || 0,
+        ]);
+        const maxRet = Math.max(25, ...numericReturns);
+
+        returnsBodyEl.innerHTML = periods.map((p) => `
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">${p.label}</span>
+            <div class="flex flex-col gap-gutter-xs">
+              ${selected.map((f, i) => {
+          const val = numOrNull(f[p.key]);
+          const widthPct = val !== null ? Math.max(6, Math.round((Math.max(0, val) / maxRet) * 100)) : 0;
+          return `
+                  <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] items-center gap-gutter-sm">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">${escapeHtml(f.fund_name)}</span>
+                    <div class="h-3 rounded-full bg-surface-container-highest overflow-hidden">
+                      ${val !== null ? `<div class="fc-bar-grow h-full rounded-full ${barColors[i]}" style="width: ${widthPct}%"></div>` : ''}
+                    </div>
+                    <span data-design-text-token="mono-sm" class="text-right font-mono text-mono-sm text-on-surface tabular-nums min-w-[78px]">
+                      ${val !== null ? `${val.toFixed(2)}%` : 'Not Available'}
+                    </span>
+                  </div>
+                `;
+        }).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        const terVals = selected.map((f) => numOrNull(f.expense_ratio_pct)).filter((v) => v !== null);
+        const maxTer = Math.max(1.2, ...terVals);
+        expenseBodyEl.innerHTML = selected.map((f, i) => {
+          const ter = numOrNull(f.expense_ratio_pct);
+          const widthPct = ter !== null ? Math.max(8, Math.round((ter / maxTer) * 100)) : 0;
+          return `
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface break-words">${escapeHtml(f.scheme_name)}</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">${ter !== null ? `${ter.toFixed(2)}%` : 'Not Available'}</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-surface-container-highest overflow-hidden">
+                ${ter !== null ? `<div class="fc-bar-grow h-full rounded-full ${barColors[i]}" style="width: ${widthPct}%"></div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderHoldings(selected) {
+        holdingsGridEl.innerHTML = selected.map((f) => {
+          const isOpen = !!state.expandedHoldings[f.fund_id];
+          const holdings = parseHoldings(f.top_holdings);
+          return `
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md"
+            >
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${escapeHtml(f.fund_name)} — Top 5 Holdings</h4>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${escapeHtml(f.category)} • ${escapeHtml(f.holdings_count || '—')} Total Holdings</p>
+                </div>
+                <button
+                  type="button"
+                  data-holdings-toggle="${escapeHtml(f.fund_id)}"
+                  aria-expanded="${isOpen}"
+                  class="holdings-toggle-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-label-md text-secondary hover:border-secondary transition-colors duration-state-change shrink-0"
+                >
+                  <span data-design-text-token="label-md">${isOpen ? 'Hide' : 'Expand'}</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">${isOpen ? 'expand_less' : 'expand_more'}</span>
+                </button>
+              </header>
+              <div class="${isOpen ? 'block' : 'hidden'} overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="border-b border-outline-variant">
+                    <tr>
+                      <th scope="col" class="py-gutter-xs pr-2 text-label-md text-on-surface-variant font-label">Company</th>
+                      <th scope="col" class="py-gutter-xs pr-2 text-label-md text-on-surface-variant font-label">Sector</th>
+                      <th scope="col" class="py-gutter-xs text-right text-label-md text-on-surface-variant font-label">Corpus %</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    ${holdings.length ? holdings.map((h) => `
+                      <tr>
+                        <td class="py-gutter-xs pr-2 text-body-sm text-on-surface font-body">${escapeHtml(h.company)}</td>
+                        <td class="py-gutter-xs pr-2 text-body-sm text-on-surface-variant font-body">${escapeHtml(h.sector)}</td>
+                        <td class="py-gutter-xs text-right text-mono-sm text-on-surface font-mono tabular-nums">${escapeHtml(h.corpus)}</td>
+                      </tr>
+                    `).join('') : `
+                      <tr>
+                        <td colspan="3" class="py-gutter-xs text-body-sm text-on-surface-variant">Top 5 holdings: Not Available</td>
+                      </tr>
+                    `}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        holdingsGridEl.querySelectorAll('.holdings-toggle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.holdingsToggle;
+            state.expandedHoldings[id] = !state.expandedHoldings[id];
+            renderHoldings(getSelectedFunds());
+          });
+        });
+      }
+
+      function getSelectedFunds() {
+        return state.selectedIds
+          .map((id) => state.funds.find((f) => f.fund_id === id))
+          .filter(Boolean);
+      }
+
+      function renderAll() {
+        const selected = getSelectedFunds();
+        renderFundCards();
+        renderTable(selected);
+        renderCharts(selected);
+        renderHoldings(selected);
+      }
+
+      function formatSafeSummaryHtml(text) {
+        const rawLines = String(text || '').split(/\n+/).map((l) => l.trim()).filter(Boolean);
+        if (!rawLines.length) {
+          return '<p class="text-on-surface-variant">No summary generated.</p>';
+        }
+
+        const formatInline = (str) => escapeHtml(str)
+          .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-on-surface font-semibold">$1</strong>')
+          .replace(/(https:\/\/groww\.in\/[^\s)<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-secondary underline underline-offset-2">$1</a>');
+
+        const htmlParts = [];
+        let tableBuffer = [];
+
+        const flushTable = () => {
+          if (!tableBuffer.length) return;
+          const rows = tableBuffer
+            .filter((r) => !/^\|[\s\-:|]+\|$/.test(r))
+            .map((r) => r.split('|').slice(1, -1).map((c) => c.trim()));
+          if (rows.length) {
+            const head = rows[0];
+            const body = rows.slice(1);
+            htmlParts.push(`
+              <div class="overflow-x-auto my-2 rounded border border-outline-variant">
+                <table class="w-full text-left border-collapse text-body-sm">
+                  <thead class="bg-surface-container-high border-b border-outline-variant">
+                    <tr>${head.map((c) => `<th class="px-3 py-2 font-label text-label-md text-secondary">${formatInline(c)}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    ${body.map((row) => `<tr>${row.map((c) => `<td class="px-3 py-2 text-on-surface">${formatInline(c)}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `);
+          }
+          tableBuffer = [];
+        };
+
+        for (const line of rawLines) {
+          if (line.startsWith('|')) {
+            tableBuffer.push(line);
+            continue;
+          }
+          flushTable();
+          if (line.startsWith('### ')) {
+            htmlParts.push(`<h4 class="font-title text-title-md text-secondary pt-1">${formatInline(line.slice(4))}</h4>`);
+          } else if (line.startsWith('- ') || line.startsWith('• ')) {
+            htmlParts.push(`<p class="pl-4 relative before:content-['•'] before:absolute before:left-1 before:text-primary">${formatInline(line.slice(2))}</p>`);
+          } else {
+            htmlParts.push(`<p>${formatInline(line)}</p>`);
+          }
+        }
+        flushTable();
+        return htmlParts.join('');
+      }
+
+      function renderSourcesBar(sources) {
+        if (!Array.isArray(sources) || !sources.length) {
+          aiSourcesBarEl.innerHTML = '';
+          return;
+        }
+        aiSourcesBarEl.innerHTML = sources.map((src) => `
+          <a href="${escapeHtml(src.source_url)}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-label-md text-secondary hover:border-secondary transition-colors">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">link</span>
+            <span>${escapeHtml(src.scheme_name)} (As of ${escapeHtml(src.last_updated_date || src.nav_date)})</span>
+          </a>
+        `).join('');
+      }
+
+      function querySpecifiesFunds(query) {
+        const q = query.toLowerCase();
+        if (q.includes('slot') || q.includes('mutual fund')) return true;
+        return state.funds.some((f) => {
+          const tokens = [
+            f.fund_name.toLowerCase(),
+            f.fund_id.replace(/-/g, ' '),
+            f.fund_name.toLowerCase().replace(/^hdfc\s+/, ''),
+          ];
+          return tokens.some((tok) => tok.length >= 4 && q.includes(tok));
+        });
+      }
+
+      function setCompareLoading(isLoading) {
+        compareAskBtn.disabled = isLoading;
+        compareSelectedBtn.disabled = isLoading;
+        compareAskBtn.setAttribute('aria-busy', String(isLoading));
+        compareSelectedBtn.setAttribute('aria-busy', String(isLoading));
+        compareAskText.textContent = isLoading ? 'Analyzing...' : 'Compare / Ask';
+      }
+
+      async function runCompare(queryText, explicitSelectedIds, scrollToAnswer = false) {
+        const query = (queryText || '').trim() || 'Compare these mutual funds side by side';
+        if (query.toLowerCase().includes('holdings')) {
+          state.selectedIds.forEach((id) => { state.expandedHoldings[id] = true; });
+          renderHoldings(getSelectedFunds());
+        }
+
+        aiQuestionEl.textContent = `"${query}"`;
+        setCompareLoading(true);
+        hideNoResults();
+
+        try {
+          const resp = await fetch(apiUrl('/api/compare'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              query,
+              selected_fund_ids: explicitSelectedIds,
+            }),
+          });
+          const data = await resp.json();
+
+          const blockedStatuses = ['blocked_guardrail', 'unloaded_fund', 'invalid_count', 'no_match'];
+          if (blockedStatuses.includes(data.status)) {
+            aiStatusPillEl.textContent = 'Guardrail Notice';
+            aiAnswerEl.innerHTML = formatSafeSummaryHtml(data.summary);
+            renderSourcesBar(data.sources || []);
+            showNoResults('Guardrail / Validation Notice', data.summary);
+          } else {
+            aiStatusPillEl.textContent = data.model_used
+              ? `Verified Facts Only • ${data.model_used}`
+              : 'Verified Facts Only';
+            aiAnswerEl.innerHTML = formatSafeSummaryHtml(data.summary);
+            renderSourcesBar(data.sources || []);
+
+            if (Array.isArray(data.records) && data.records.length >= 2 && data.records.length <= 3) {
+              const matchedIds = data.records.map((r) => r.fund_id).filter(Boolean);
+              if (matchedIds.length >= 2) {
+                state.selectedIds = matchedIds;
+                renderAll();
+              }
+            }
+          }
+
+          if (scrollToAnswer) {
+            document.getElementById('ai-answer-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        } catch (err) {
+          aiStatusPillEl.textContent = 'Connection Error';
+          aiAnswerEl.innerHTML = `<p class="text-error">Could not reach the FundCompare backend at ${escapeHtml(API_BASE || window.location.origin)}. Please ensure the Flask server is running.</p>`;
+          showNoResults('Backend Unreachable', String(err));
+        } finally {
+          setCompareLoading(false);
+        }
+      }
+
+      function applySchedulerStatus(sched) {
+        if (!sched) return;
+        const cadenceEl = document.getElementById('sched-cadence');
+        const healthEl = document.getElementById('sched-health');
+        const tsEl = document.getElementById('last-success-ts');
+        const logEl = document.getElementById('sched-recent-log');
+        const logIconEl = document.getElementById('sched-log-icon');
+
+        const dateDisplay = state.lastUpdatedDate || (sched.last_successful_refresh_display || '').slice(0, 10) || 'N/A';
+        document.querySelectorAll('.fc-last-refresh-label').forEach((el) => {
+          el.textContent = `Last Refresh: ${dateDisplay}`;
+        });
+
+        const healthy = sched.status === 'Healthy';
+        document.querySelectorAll('.fc-freshness-text').forEach((el) => {
+          el.textContent = healthy ? 'Data Freshness: Verified' : `Data Status: ${sched.status || 'Notice'}`;
+        });
+        document.querySelectorAll('.fc-freshness-icon').forEach((el) => {
+          el.textContent = healthy ? 'verified' : 'warning';
+        });
+        document.querySelectorAll('.fc-freshness-badge').forEach((el) => {
+          el.className = healthy
+            ? 'fc-freshness-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-primary/40'
+            : 'fc-freshness-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning/40';
+        });
+
+        cadenceEl.textContent = (sched.schedule_cadence || 'Weekly').replace(/\s*\(GitHub Actions\)/i, '');
+        healthEl.textContent = `${sched.status || 'Healthy'} (${sched.loaded_funds_count ?? 4}/${sched.expected_funds_count ?? 5} Loaded)`;
+        tsEl.textContent = sched.last_successful_refresh_display || dateDisplay;
+        logEl.textContent = sched.message || `${sched.failed_urls ?? 0} failed URLs`;
+        logIconEl.className = `material-symbols-outlined text-title-lg ${healthy ? 'text-primary' : 'text-warning'}`;
+      }
+
+      async function loadInitialData() {
+        try {
+          const [fundsResp, schedResp] = await Promise.all([
+            fetch(apiUrl('/api/funds')),
+            fetch(apiUrl('/api/scheduler/status')),
+          ]);
+          const fundsData = await fundsResp.json();
+          const schedData = await schedResp.json();
+
+          state.funds = fundsData.funds || [];
+          state.pendingSlots = fundsData.pending_slots || [];
+          state.lastUpdatedDate = fundsData.last_updated_date || '';
+          state.selectedIds = state.funds.slice(0, 2).map((f) => f.fund_id);
+          state.expandedHoldings = {};
+
+          comparisonAsOfBadgeEl.textContent = `Source: Groww • As of ${state.lastUpdatedDate || 'N/A'}`;
+          returnsSubtitleEl.textContent = `Annualized Returns (%) • Verified Groww Data (As of ${state.lastUpdatedDate || 'N/A'})`;
+
+          applySchedulerStatus(schedData);
+          renderAll();
+
+          if (state.selectedIds.length >= 2) {
+            const firstTwo = state.funds.slice(0, 2).map((f) => f.fund_name).join(' and ');
+            await runCompare(`Compare ${firstTwo}`, state.selectedIds, false);
+          }
+        } catch (err) {
+          showNoResults('Dataset Load Failed', `Unable to load Groww funds from backend: ${String(err)}`);
+        }
+      }
+
+      const addLinkForm = document.getElementById('add-link-form');
+      const customUrlInput = document.getElementById('custom-fund-url-input');
+      const addLinkBtn = document.getElementById('add-link-btn');
+      const addLinkBtnText = document.getElementById('add-link-btn-text');
+      const addLinkStatusEl = document.getElementById('add-link-status');
+
+      function setAddLinkStatus(msg, isError = false) {
+        addLinkStatusEl.textContent = msg;
+        addLinkStatusEl.classList.remove('hidden', 'text-error', 'text-success');
+        addLinkStatusEl.classList.add(isError ? 'text-error' : 'text-success');
+      }
+
+      async function reloadFundsAndScheduler() {
+        const [fundsResp, schedResp] = await Promise.all([
+          fetch(apiUrl('/api/funds')),
+          fetch(apiUrl('/api/scheduler/status')),
+        ]);
+        const fundsData = await fundsResp.json();
+        const schedData = await schedResp.json();
+        state.funds = fundsData.funds || [];
+        state.pendingSlots = fundsData.pending_slots || [];
+        state.lastUpdatedDate = fundsData.last_updated_date || state.lastUpdatedDate;
+        const validIds = new Set(state.funds.map((f) => f.fund_id));
+        state.selectedIds = state.selectedIds.filter((id) => validIds.has(id));
+        if (state.selectedIds.length < 2) {
+          state.selectedIds = state.funds.slice(0, 2).map((f) => f.fund_id);
+        }
+        comparisonAsOfBadgeEl.textContent = `Source: Groww • As of ${state.lastUpdatedDate || 'N/A'}`;
+        returnsSubtitleEl.textContent = `Annualized Returns (%) • Verified Groww Data (As of ${state.lastUpdatedDate || 'N/A'})`;
+        applySchedulerStatus(schedData);
+        renderAll();
+      }
+
+      async function handleRemoveCustomLink(url) {
+        try {
+          setAddLinkStatus('Removing custom Groww fund link and updating index...');
+          const resp = await fetch(apiUrl('/api/funds/remove-link'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            setAddLinkStatus(data.message || 'Could not remove link.', true);
+            return;
+          }
+          await reloadFundsAndScheduler();
+          setAddLinkStatus(data.message || 'Removed custom link.', false);
+        } catch (err) {
+          setAddLinkStatus(`Remove failed: ${String(err)}`, true);
+        }
+      }
+
+      addLinkForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const url = customUrlInput.value.trim();
+        if (!url) {
+          setAddLinkStatus('Enter a valid Groww mutual fund URL first.', true);
+          return;
+        }
+        addLinkBtn.disabled = true;
+        addLinkBtn.setAttribute('aria-busy', 'true');
+        addLinkBtnText.textContent = 'Fetching & Indexing...';
+        setAddLinkStatus('Fetching Groww scheme data, cleaning CSV, and indexing ChromaDB...');
+
+        try {
+          const resp = await fetch(apiUrl('/api/funds/add-link'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            setAddLinkStatus(data.message || 'Failed to add custom Groww URL.', true);
+            return;
+          }
+          customUrlInput.value = '';
+          await reloadFundsAndScheduler();
+          setAddLinkStatus(data.message || 'Added custom Groww fund successfully!', false);
+        } catch (err) {
+          setAddLinkStatus(`Network/server error: ${String(err)}`, true);
+        } finally {
+          addLinkBtn.disabled = false;
+          addLinkBtn.setAttribute('aria-busy', 'false');
+          addLinkBtnText.textContent = 'Add Groww Link';
+        }
+      });
+
+      compareSelectedBtn.addEventListener('click', async () => {
+        if (state.selectedIds.length < 2 || state.selectedIds.length > 3) {
+          showHint('Please select between 2 and 3 loaded funds to compare.');
+          return;
+        }
+        document.getElementById('comparison-section').scrollIntoView({ behavior: 'smooth' });
+        const customQ = queryInput.value.trim();
+        const selectedNames = getSelectedFunds().map((f) => f.fund_name).join(' and ');
+        const qToRun = (customQ && !querySpecifiesFunds(customQ))
+          ? customQ
+          : `Compare ${selectedNames}`;
+        await runCompare(qToRun, state.selectedIds, false);
+      });
+
+      document.querySelectorAll('.prompt-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const prompt = pill.dataset.prompt || '';
+          queryInput.value = prompt;
+          const ids = querySpecifiesFunds(prompt) ? [] : state.selectedIds;
+          runCompare(prompt, ids, true);
+        });
+      });
+
+      const agentMessagesEl = document.getElementById('agent-messages');
+      const agentInputEl = document.getElementById('agent-query-input');
+      const agentAskBtn = document.getElementById('agent-ask-btn');
+      const agentAskText = document.getElementById('agent-ask-text');
+      const agentModelPillEl = document.getElementById('agent-model-pill');
+
+      function appendAgentBubble(role, htmlBody, steps = [], sources = []) {
+        const isUser = role === 'user';
+        const stepsHtml = Array.isArray(steps) && steps.length
+          ? `<div class="flex flex-wrap items-center gap-1.5 mt-2 pt-2 border-t border-outline-variant/60">
+               <span class="font-mono text-mono-sm text-secondary">Agent Steps:</span>
+               ${steps.map((s) => `<span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-label-sm text-on-surface-variant">${escapeHtml(s.tool)}</span>`).join('')}
+             </div>`
+          : '';
+        const srcHtml = Array.isArray(sources) && sources.length
+          ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">
+               ${sources.map((src) => `<a href="${escapeHtml(src.source_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant text-label-sm text-secondary hover:border-primary">${escapeHtml(src.scheme_name)}</a>`).join('')}
+             </div>`
+          : '';
+        const bubble = document.createElement('div');
+        bubble.className = isUser
+          ? 'rounded bg-primary-container/30 border border-primary/40 px-gutter-md py-gutter-sm self-end max-w-3xl'
+          : 'rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm';
+        bubble.innerHTML = `
+          <span class="font-label text-label-sm ${isUser ? 'text-primary' : 'text-secondary'} block mb-gutter-xs">${isUser ? 'You' : 'FundCompare AI Agent'}</span>
+          <div class="font-body text-body-md text-on-surface break-words space-y-1.5">${htmlBody}</div>
+          ${stepsHtml}
+          ${srcHtml}
+        `;
+        agentMessagesEl.appendChild(bubble);
+        agentMessagesEl.scrollTop = agentMessagesEl.scrollHeight;
+      }
+
+      function isAgentIntentQuery(q) {
+        const low = q.toLowerCase();
+        return /\b(suggest|which\s+(?:loaded\s+)?fund|lowest|highest|who\s+manages|manager|why\s+is|tell\s+me\s+about|what\s+is|what\s+are)\b/.test(low)
+          && !/\bcompare\b/.test(low);
+      }
+
+      async function runAgentQuestion(questionText, scrollToAgent = false) {
+        const q = (questionText || '').trim();
+        if (!q) return;
+
+        appendAgentBubble('user', escapeHtml(q));
+        agentAskBtn.disabled = true;
+        agentAskBtn.setAttribute('aria-busy', 'true');
+        agentAskText.textContent = 'Thinking...';
+
+        try {
+          const resp = await fetch(apiUrl('/api/agent'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              question: q,
+              history: state.agentHistory,
+              selected_fund_ids: state.selectedIds,
+            }),
+          });
+          const data = await resp.json();
+          const answerText = data.answer || 'No response generated.';
+          if (data.model_used) {
+            agentModelPillEl.textContent = `Tool-Calling Agent • ${data.model_used}`;
+          }
+          appendAgentBubble('assistant', formatSafeSummaryHtml(answerText), data.steps_taken || [], data.sources || []);
+          state.agentHistory.push({ role: 'user', content: q });
+          state.agentHistory.push({ role: 'assistant', content: answerText });
+
+          if (scrollToAgent) {
+            document.getElementById('agentic-ai-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        } catch (err) {
+          appendAgentBubble('assistant', `<p class="text-error">Could not reach Agentic AI endpoint: ${escapeHtml(String(err))}</p>`);
+        } finally {
+          agentAskBtn.disabled = false;
+          agentAskBtn.setAttribute('aria-busy', 'false');
+          agentAskText.textContent = 'Ask Agent AI';
+        }
+      }
+
+      document.querySelectorAll('.agent-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const q = pill.dataset.question || '';
+          agentInputEl.value = q;
+          runAgentQuestion(q, true);
+        });
+      });
+
+      document.getElementById('agent-query-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = agentInputEl.value.trim();
+        if (!q) return;
+        agentInputEl.value = '';
+        runAgentQuestion(q, false);
+      });
+
+      document.getElementById('nl-query-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = queryInput.value.trim();
+        if (!q) {
+          showHint('Enter a comparison question or click Compare Selected Funds.');
+          return;
+        }
+        if (isAgentIntentQuery(q)) {
+          runAgentQuestion(q, true);
+          return;
+        }
+        const ids = querySpecifiesFunds(q) ? [] : state.selectedIds;
+        runCompare(q, ids, true);
+      });
+
+      document.getElementById('clear-btn').addEventListener('click', () => {
+        queryInput.value = '';
+        hideNoResults();
+        if (state.funds.length >= 2) {
+          state.selectedIds = state.funds.slice(0, 2).map((f) => f.fund_id);
+          state.expandedHoldings = {};
+          renderAll();
+          const firstTwo = state.funds.slice(0, 2).map((f) => f.fund_name).join(' and ');
+          runCompare(`Compare ${firstTwo}`, state.selectedIds, false);
+        }
+      });
+
+      document.getElementById('no-results-recovery-btn').addEventListener('click', () => {
+        document.getElementById('clear-btn').click();
+      });
+
+      async function handleManualRefresh() {
+        const btns = document.querySelectorAll('.fc-manual-refresh-btn');
+        const txts = document.querySelectorAll('.fc-manual-refresh-text');
+        const icons = document.querySelectorAll('.fc-manual-refresh-icon');
+        btns.forEach((b) => { b.disabled = true; b.setAttribute('aria-busy', 'true'); });
+        txts.forEach((t) => { t.textContent = 'Refreshing...'; });
+        icons.forEach((i) => { i.classList.add('animate-spin'); });
+
+        try {
+          const resp = await fetch(apiUrl('/api/scheduler/refresh'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mode: 'live' }),
+          });
+          const sched = await resp.json();
+          const fundsResp = await fetch(apiUrl('/api/funds'));
+          const fundsData = await fundsResp.json();
+          state.funds = fundsData.funds || state.funds;
+          state.pendingSlots = fundsData.pending_slots || state.pendingSlots;
+          state.lastUpdatedDate = fundsData.last_updated_date || state.lastUpdatedDate;
+          applySchedulerStatus(sched);
+          renderAll();
+          showHint(sched.message || 'Live Groww refresh completed.', false);
+        } catch (err) {
+          showHint(`Refresh failed: ${String(err)}`);
+        } finally {
+          btns.forEach((b) => { b.disabled = false; b.setAttribute('aria-busy', 'false'); });
+          txts.forEach((t) => { t.textContent = 'Manual Refresh'; });
+          icons.forEach((i) => { i.classList.remove('animate-spin'); });
+        }
+      }
+
+      document.querySelectorAll('.fc-manual-refresh-btn').forEach((btn) => {
+        btn.addEventListener('click', handleManualRefresh);
+      });
+
+      loadInitialData();
+    })();
+  </script>
+
+
+</body>
+
+</html>

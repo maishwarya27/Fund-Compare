@@ -1,0 +1,21 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# OS / Editor Artifacts
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,161 @@
+{
+  "status": "Healthy",
+  "schedule_cadence": "Weekly",
+  "cron": "30 7 * * 0",
+  "last_successful_refresh": "2026-12-08T20:34:09+05:30",
+  "last_successful_refresh_display": "2026-12-08 20:34 IST",
+  "last_attempted_refresh": "2026-12-08T20:34:09+05:30",
+  "last_attempted_refresh_display": "2026-12-08 20:34 IST",
+  "next_scheduled_refresh": "2026-12-13 13:06 IST",
+  "loaded_funds_count": 4,
+  "expected_funds_count": 5,
+  "updated_fund_records": 0,
+  "failed_urls": [],
+  "data_changes": [],
+  "reembedded": false,
+  "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed).",
+  "slots": [
+    {
+      "slot": 1,
+      "fund_id": "hdfc-defence-fund-direct-growth",
+      "scheme_name": "HDFC Defence Fund Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth",
+      "status": "200 OK \u00b7 Loaded",
+      "is_loaded": true,
+      "nav_date": "2026-12-07",
+      "expense_ratio_as_of_date": "2026-12-04",
+      "portfolio_as_of_date": "2026-10-31",
+      "notes": "Min Lump Sum: Not Available \u00b7 5Y Return: Not Available"
+    },
+    {
+      "slot": 2,
+      "fund_id": "hdfc-equity-fund-direct-growth",
+      "scheme_name": "HDFC Flexi Cap Direct Plan Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "status": "200 OK \u00b7 Loaded",
+      "is_loaded": true,
+      "nav_date": "2026-12-07",
+      "expense_ratio_as_of_date": "2026-12-04",
+      "portfolio_as_of_date": "2026-10-31",
+      "notes": "All fields present (aka HDFC Equity Fund)"
+    },
+    {
+      "slot": 3,
+      "fund_id": "hdfc-mid-cap-fund-direct-growth",
+      "scheme_name": "HDFC Mid Cap Fund Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "status": "200 OK \u00b7 Loaded",
+      "is_loaded": true,
+      "nav_date": "2026-12-07",
+      "expense_ratio_as_of_date": "2026-12-04",
+      "portfolio_as_of_date": "2026-10-31",
+      "notes": "All fields present"
+    },
+    {
+      "slot": 4,
+      "fund_id": "hdfc-short-term-fund-direct-plan-growth",
+      "scheme_name": "HDFC Short Term Fund Direct Plan Growth",
+      "source_url": "https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth",
+      "status": "200 OK \u00b7 Loaded",
+      "is_loaded": true,
+      "nav_date": "2026-12-07",
+      "expense_ratio_as_of_date": "2026-12-04",
+      "portfolio_as_of_date": "2026-10-31",
+      "notes": "All fields present"
+    },
+    {
+      "slot": 5,
+      "fund_id": null,
+      "scheme_name": "Mutual Fund 5 \u2014 URL Pending",
+      "source_url": null,
+      "status": "Unavailable \u2014 Duplicates Slot 4",
+      "is_loaded": false,
+      "nav_date": "Not Available",
+      "expense_ratio_as_of_date": "Not Available",
+      "portfolio_as_of_date": "Not Available",
+      "notes": "Skipped to prevent duplicate rows in CSV"
+    }
+  ],
+  "refresh_history": [
+    {
+      "timestamp": "2026-12-08T15:00:51+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 0,
+      "failed_urls_count": 0,
+      "reembedded": false,
+      "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
+    },
+    {
+      "timestamp": "2026-12-08T15:00:55+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 0,
+      "failed_urls_count": 0,
+      "reembedded": false,
+      "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
+    },
+    {
+      "timestamp": "2026-12-08T15:34:48+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 0,
+      "failed_urls_count": 0,
+      "reembedded": false,
+      "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
+    },
+    {
+      "timestamp": "2026-12-08T20:13:27+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 1,
+      "failed_urls_count": 0,
+      "reembedded": true,
+      "message": "Refreshed 4 funds; updated 1 changed record(s) and ChromaDB."
+    },
+    {
+      "timestamp": "2026-12-08T20:17:29+05:30",
+      "status": "Degraded (Preserved Last Valid Data)",
+      "updated_fund_records": 0,
+      "failed_urls_count": 1,
+      "reembedded": false,
+      "message": "Refresh failed for 1 URL(s); preserved last valid dataset from 2026-12-08 20:13 IST."
+    },
+    {
+      "timestamp": "2026-12-08T20:18:02+05:30",
+      "status": "Degraded (Preserved Last Valid Data)",
+      "updated_fund_records": 0,
+      "failed_urls_count": 1,
+      "reembedded": false,
+      "message": "Refresh failed for 1 URL(s); preserved last valid dataset from 2026-12-08 20:13 IST."
+    },
+    {
+      "timestamp": "2026-12-08T20:18:38+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 1,
+      "failed_urls_count": 0,
+      "reembedded": true,
+      "message": "Refreshed 5 funds; updated 1 changed record(s) and ChromaDB."
+    },
+    {
+      "timestamp": "2026-12-08T20:20:27+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 1,
+      "failed_urls_count": 0,
+      "reembedded": true,
+      "message": "Refreshed 5 funds; updated 1 changed record(s) and ChromaDB."
+    },
+    {
+      "timestamp": "2026-12-08T20:20:37+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 1,
+      "failed_urls_count": 0,
+      "reembedded": true,
+      "message": "Refreshed 4 funds; updated 1 changed record(s) and ChromaDB."
+    },
+    {
+      "timestamp": "2026-12-08T20:34:09+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 0,
+      "failed_urls_count": 0,
+      "reembedded": false,
+      "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
+    }
+  ]
+}

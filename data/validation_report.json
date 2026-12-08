@@ -1,0 +1,63 @@
+{
+  "dataset_name": "FundCompare Groww Mutual Funds Dataset",
+  "last_updated_date": "2026-12-08",
+  "last_updated_timestamp": "2026-12-08T20:20:37+05:30",
+  "supplied_url_count": 5,
+  "unique_loaded_funds_count": 4,
+  "expected_unique_funds_count": 5,
+  "duplicate_urls_detected": [
+    {
+      "slot": 5,
+      "url": "https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth",
+      "duplicate_of_slot": 4,
+      "status": "Excluded (Duplicate URL - Replacement Pending)"
+    }
+  ],
+  "fund_5_status": "Pending \u2014 supplied URL duplicates Mutual Fund 4",
+  "all_loaded_funds_unique": true,
+  "missing_value_representation": "Not Available",
+  "currency_unit_nav_sip_lumpsum": "INR",
+  "currency_unit_aum": "INR Crores",
+  "date_format": "YYYY-MM-DD",
+  "loaded_funds": [
+    {
+      "fund_id": "hdfc-defence-fund-direct-growth",
+      "scheme_name": "HDFC Defence Fund Direct Growth",
+      "scheme_code": "151750",
+      "isin": "INF179KC1GI5",
+      "source_url": "https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth",
+      "missing_fields": [
+        "min_lumpsum_inr",
+        "return_5y_pct"
+      ],
+      "missing_count": 2
+    },
+    {
+      "fund_id": "hdfc-equity-fund-direct-growth",
+      "scheme_name": "HDFC Flexi Cap Direct Plan Growth",
+      "scheme_code": "118955",
+      "isin": "INF179K01UT0",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "missing_fields": [],
+      "missing_count": 0
+    },
+    {
+      "fund_id": "hdfc-mid-cap-fund-direct-growth",
+      "scheme_name": "HDFC Mid Cap Fund Direct Growth",
+      "scheme_code": "118989",
+      "isin": "INF179K01XQ0",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "missing_fields": [],
+      "missing_count": 0
+    },
+    {
+      "fund_id": "hdfc-short-term-fund-direct-plan-growth",
+      "scheme_name": "HDFC Short Term Fund Direct Plan Growth",
+      "scheme_code": "119016",
+      "isin": "INF179K01YM7",
+      "source_url": "https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth",
+      "missing_fields": [],
+      "missing_count": 0
+    }
+  ]
+}

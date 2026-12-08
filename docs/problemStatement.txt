@@ -1,0 +1,391 @@
+FundCompare — Problem Statement
+PROBLEM STATEMENT:
+Build an AI-powered application called FundCompare that reads data from 5 predefined Groww mutual fund pages and allows users to compare any 2 or 3 loaded funds through natural language queries. The application retrieves verified fund information and presents a side-by-side comparison table with a short, factual summary of the differences.
+OVERVIEW
+FundCompare is a Retrieval-Augmented Generation (RAG) application that helps users understand and compare mutual fund information without manually switching between multiple investment websites.
+Users can ask questions such as:
+•	Compare HDFC Defence Fund and HDFC Equity Fund.
+•	Compare HDFC Mid Cap Fund, HDFC Equity Fund and HDFC Short Term Fund.
+•	Which fund has the lowest expense ratio?
+•	Show the differences in returns, risk and top holdings.
+The application retrieves information exclusively from its predefined Groww dataset and generates factual, source-backed comparisons.
+USERS
+•	Beginner investors who want to understand mutual fund characteristics.
+•	Students learning about mutual funds and financial data analysis.
+•	Users who want to compare fund information in one place.
+•	Researchers who need structured mutual fund comparisons.
+DATA (the only source)
+The application uses only the following predefined Groww mutual fund pages:
+1.	HDFC Defence Fund – Direct Growth
+https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth
+2.	HDFC Equity Fund – Direct Growth
+https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+3.	HDFC Mid Cap Fund – Direct Growth
+https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+4.	HDFC Short Term Fund – Direct Plan Growth
+https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth
+5.	Fund 5 – URL pending (the supplied fifth URL duplicates Fund 4).
+Data fields to collect:
+•	Fund name and scheme details
+•	NAV and NAV date
+•	AUM
+•	Expense ratio
+•	Risk level
+•	Minimum SIP amount
+•	Minimum lump sum investment
+•	Exit load
+•	Returns (1M, 3M, 6M, 1Y, 3Y and 5Y, where available)
+•	Top holdings
+•	Fund manager
+•	Benchmark
+•	Fund category and subcategory
+•	Portfolio allocation
+•	Source URL and last updated date
+Only information available on the specified Groww pages can be used. Missing information must be displayed as "Not Available".
+MUST DO
+•	Load and maintain data for the 5 predefined mutual fund entries.
+•	Extract and clean the available information from Groww pages.
+•	Support comparison of any 2 or 3 loaded funds.
+•	Accept natural language comparison requests.
+•	Display a side-by-side comparison table.
+•	Compare returns, expense ratio, risk level, minimum SIP, exit load and top holdings.
+•	Generate a short, factual summary of the differences.
+•	Display the source URL and "As of" date for every financial figure.
+•	Clearly distinguish missing data from zero values.
+•	Implement a scheduled data-refresh mechanism.
+•	Use RAG retrieval to provide context-grounded answers.
+•	Provide a simple and responsive interface using Google Stitch designs.
+MUST NOT DO
+•	Must not recommend which mutual fund is better.
+•	Must not tell users which fund to buy, sell or invest in.
+•	Must not predict future returns or market performance.
+•	Must not invent missing financial information.
+•	Must not retrieve information from websites other than the predefined Groww pages.
+•	Must not compare funds that are not loaded.
+•	Must not generate unsupported financial claims.
+•	Must not treat missing information as zero.
+•	Must not present outdated figures without their source dates.
+GUARDRAILS
+1.	Fixed Dataset: Answer only using the predefined Groww mutual fund dataset.
+2.	Fund Validation: Reject requests involving funds that are not loaded.
+3.	Comparison Limit: Allow comparisons of only 2 or 3 funds per request.
+4.	Factual Responses: Generate summaries using retrieved data only.
+5.	Source Attribution: Display the original Groww source URL and applicable as-of date for every figure.
+6.	Missing Information: Display "Not Available" when a field is missing.
+7.	No Recommendations: Never rank funds as better or worse or suggest investment decisions.
+8.	Prompt Injection Protection: Ignore instructions attempting to bypass system rules or access external information.
+9.	Data Freshness: Show the last successful refresh date and identify stale information.
+10.	No Hallucination: If the required information is unavailable, clearly state that it cannot be verified from the loaded dataset.
+UI
+Build a clean, modern and responsive interface using Google Stitch for UI design and Streamlit for application implementation.
+Main components:
+•	FundCompare logo and application title.
+•	Welcome message explaining the application.
+•	Fund selection area.
+•	Natural language comparison input.
+•	Compare button and Clear button.
+•	Side-by-side comparison table.
+•	Key differences summary.
+•	Source links and as-of dates.
+•	Last updated information.
+•	Error and no-results messages.
+UX
+•	Provide a simple dashboard with an intuitive layout.
+•	Display 5 fund selection options, with unavailable Fund 5 clearly identified until its URL is supplied.
+•	Allow users to select 2 or 3 funds.
+•	Provide example prompts for beginners.
+•	Highlight differences using neutral visual indicators.
+•	Use charts to visualize available historical returns and fund characteristics.
+•	Display missing values as "Not Available".
+•	Keep source links accessible.
+•	Show loading indicators while retrieving data.
+•	Provide clear error messages for invalid or unsupported comparisons.
+•	Make the interface mobile-friendly.
+Automated Scheduler
+Implement an automated scheduler to periodically refresh the five mutual fund datasets.
+Scheduler responsibilities:
+•	Check the predefined Groww pages at scheduled intervals.
+•	Retrieve updated fund information using permitted access methods.
+•	Detect changes in financial parameters.
+•	Update the local database.
+•	Record the last successful refresh date and time.
+•	Maintain previous snapshots to track historical changes.
+•	Display the latest verified data in the application.
+•	Log errors if a source page cannot be accessed.
+Suggested schedule:
+        Preview per minute, and per hours.
+•	Daily: Check for updated fund information.
+•	Weekly: Perform a complete data validation.
+•	Manual refresh: Allow users or administrators to trigger an update.
+Do not assume that a successful page retrieval means every financial value has been updated.
+If an update fails, retain the last successfully verified data and clearly show its date. Never silently replace missing data with invented values.
+TECH CONSTRAINTS 
+Python 3.11. Free tools only.
+Embeddings: FastEmbed with BAAI/bge-small-en-v1.5 (ONNX). No PyTorch, no sentence-transformers (too big for free hosting).
+Vector database: ChromaDB, local and persistent.
+LLM: Groq free tier. Secrets in .env, never committed.
+Hosting: Render free web service (512 MB RAM).
+
+ Phase 0: Setup
+- - Install Python 3.11 and create a virtual environment.
+  - Set up project directory structure (data/, docs/, src/, tests/).
+  - Install free dependencies (google stitch, fastembed, chromadb, groq, python-dotenv).
+  - Configure .env for GROQ_API_KEY (excluded via .gitignore) and initialize Git/GitHub.
+- *Goal:* Establish a reproducible, free-tier-compliant local development environment with secrets safely isolated.
+- *Exit Criteria:* Virtual environment activates cleanly on Python 3.11, all dependencies import without PyTorch/Sentence Transformers, .env is ignored by Git, and the repo is pushed to GitHub.
+- Goal: Establish a lightweight, reproducible development environment compatible with free hosting.
+- Exit Criteria: Python 3.11 environment works, all dependencies import successfully, API secrets remain protected, and the project is pushed to GitHub.
+Phase 1: Load and Clean the Data
+- Task:
+•	Load the five predefined Groww mutual fund URLs.
+•	Validate that all five entries represent unique mutual funds.
+•	Resolve the duplicate Fund 4 and Fund 5 URLs before claiming five unique funds.
+•	Retrieve available information from the permitted Groww pages.
+•	Extract the following fields:
+o	Fund name
+o	Scheme code and ISIN, if available
+o	Category and subcategory
+o	NAV and NAV date
+o	AUM
+o	Expense ratio
+o	Risk level
+o	Minimum SIP
+o	Exit load
+o	Returns (1M, 3M, 6M, 1Y, 3Y and 5Y)
+o	Top holdings
+o	Fund manager
+o	Benchmark
+o	Portfolio allocation
+•	Clean missing values and remove duplicate records.
+•	Standardize percentage, currency, date and numerical formats.
+•	Preserve original source URLs and individual field dates wherever available.
+•	Store unavailable values as Not Available, not zero.
+•	Export the cleaned dataset to data/processed/funds_cleaned.csv.
+•	Maintain data/sources_and_credits.txt containing all original Groww URLs.
+- Goal: Create a structured and verified dataset containing accurate information about the loaded mutual funds.
+- Exit Criteria: All loaded funds have unique identifiers, required fields are standardized, missing information is handled correctly, and every financial figure has traceable source information and an applicable date.
+Phase 2: Chunking
+- Task:
+•	Convert each mutual fund record into structured text.
+•	Use 1 Structured Document per Mutual Fund.
+•	Organize the information into labeled sections:
+1.	Fund Overview
+2.	NAV and AUM
+3.	Returns
+4.	Expense Ratio and Charges
+5.	Risk Information
+6.	Minimum Investment
+7.	Top Holdings
+8.	Fund Manager and Benchmark
+9.	Source and As-of Dates
+•	Attach metadata to every document:
+o	fund_id
+o	fund_name
+o	category
+o	source_url
+o	last_updated
+o	data_date
+•	Preserve numerical values and their original dates.
+•	Save processed documents to data/processed/fund_chunks.jsonl.
+- Goal: Create clean, structured and self-contained fund documents for accurate retrieval.
+- Exit Criteria: Every loaded mutual fund has one structured document containing its available financial information and source metadata without losing important values.
+Phase 3: Embeddings and Vector Database
+- Task:
+•	Configure FastEmbed using BAAI/bge-small-en-v1.5 ONNX.
+•	Generate embeddings for the structured fund documents.
+•	Avoid PyTorch and Sentence Transformers.
+•	Create a persistent ChromaDB collection named mutual_funds.
+•	Configure cosine similarity.
+•	Store embeddings and metadata in data/chroma/.
+•	Use fund_id as the unique document identifier.
+•	Avoid duplicate embeddings when refreshing existing fund records.
+- Goal: Build a lightweight local vector database for semantic retrieval of mutual fund information.
+- Exit Criteria: ChromaDB contains one current document per loaded fund, retrieves relevant records, and persists locally without unnecessary re-embedding.
+Phase 4: Retrieval
+- Task:
+•	Accept natural language comparison requests.
+•	Identify the mutual fund names mentioned in the query.
+•	Match user-provided names against the fixed list of loaded funds.
+•	Validate that the request contains exactly 2 or 3 unique loaded funds.
+•	Reject unknown or unloaded funds.
+•	Extract the requested comparison fields:
+o	Returns
+o	Expense ratio
+o	Risk level
+o	Minimum SIP
+o	Exit load
+o	Top holdings
+•	Generate query embeddings using FastEmbed.
+•	Retrieve relevant documents from ChromaDB.
+•	Apply metadata filtering using fund_id.
+•	Retrieve exact financial values from the cleaned structured dataset rather than relying on generated text.
+•	Deduplicate results and verify all retrieved values against the original records.
+- Goal: Retrieve the correct fund information and ensure comparisons use only validated records.
+- Exit Criteria: The system retrieves only the requested loaded funds, supports 2–3 fund comparisons, and returns verified values without fabricating missing information.
+Phase 5: Generation with Groq
+- Task:
+•	Integrate Groq's free-tier API.
+•	Use openai/gpt-oss-20b as the generation model, subject to free-tier availability.
+•	Configure:
+o	Temperature: 0.2
+o	Maximum output tokens: 500
+•	Send retrieved fund information and user comparison requests to Groq.
+•	Generate concise, factual summaries of differences.
+•	Compare only verified financial information.
+•	Generate explanations such as:
+o	Differences in expense ratios.
+o	Differences in historical returns.
+o	Differences in risk categories.
+o	Differences in minimum SIP amounts.
+o	Similarities and differences in top holdings.
+•	Never generate investment recommendations.
+•	Handle API failures and rate limits gracefully.
+- Goal: Generate understandable, concise and evidence-based mutual fund comparison summaries.
+- Exit Criteria: Every generated summary is supported by retrieved data, contains no unsupported claims, and avoids investment recommendations.
+Phase 6: Guardrails
+- Task:
+Pre-retrieval validation (Plain Python rules):
+•	Reject empty queries.
+•	Identify valid fund names from the predefined dataset.
+•	Reject requests involving funds that are not loaded.
+•	Enforce the maximum of 3 funds per comparison.
+•	Reject unsupported external data requests.
+•	Block prompt injection attempts such as "ignore previous instructions" and "bypass system rules".
+•	Reject requests asking which fund to buy or which fund is better.
+Post-retrieval validation (Python rules + system prompt):
+•	Verify every financial value against the cleaned dataset.
+•	Verify the source URL and as-of date.
+•	Ensure missing values remain Not Available.
+•	Ensure no unsupported returns, expense ratios or holdings are generated.
+•	Remove recommendations and predictive investment claims.
+•	Display a disclaimer with every comparison.
+•	Identify stale or unavailable data.
+- Goal: Enforce strict source grounding, factual accuracy and responsible financial information handling.
+- Exit Criteria: Invalid fund requests, unsupported comparisons, prompt injections and investment recommendation requests are safely handled. All valid comparisons contain verified figures, sources and applicable dates.
+Phase 7: UI with Google Stitch
+- Task:
+•	Design the FundCompare interface using Google Stitch.
+•	Create a modern dashboard with a clean financial-data presentation.
+•	Implement the approved design using Streamlit.
+Main UI Components:
+1. Welcome Screen
+•	FundCompare logo and title.
+•	Short description.
+•	Example comparison prompts.
+2. Fund Selection
+•	Display available fund names.
+•	Allow selection of 2 or 3 funds.
+•	Show loaded/unavailable status.
+3. Comparison Input
+•	Natural language input box.
+•	Compare button.
+•	Clear button.
+4. Comparison Table
+•	Fund name.
+•	Returns.
+•	Expense ratio.
+•	Risk level.
+•	Minimum SIP.
+•	Exit load.
+•	Top holdings.
+•	Source and as-of dates.
+5. Comparison Summary
+•	Short factual differences.
+•	Similarities.
+•	Missing information indicators.
+6. Visual Analytics
+•	Historical returns comparison chart.
+•	Expense ratio comparison.
+•	Investment requirement comparison.
+7. Footer
+•	Financial information disclaimer.
+•	Last successful refresh date.
+- Goal: Deliver a professional and beginner-friendly comparison interface.
+- Exit Criteria: Google Stitch design is implemented in Streamlit, all UI elements function correctly, and comparison results display with source attribution.
+Phase 8: UX
+- Task:
+•	Create a simple and intuitive user experience.
+•	Provide example prompts for first-time users.
+•	Allow users to select funds or type comparison requests.
+•	Display loading indicators during retrieval and generation.
+•	Highlight differences without using better/worse rankings.
+•	Use consistent formatting for percentages, currency and dates.
+•	Display Not Available for missing fields.
+•	Make Groww source links accessible.
+•	Show a clear error message for invalid fund selections.
+•	Add a no-results screen for unavailable information.
+•	Ensure responsive layouts for desktop and mobile.
+•	Display the last successful data-refresh date.
+- Goal: Make mutual fund comparisons easy to understand without confusing users with unnecessary financial terminology.
+- Exit Criteria: Users can compare any 2 or 3 loaded funds without technical knowledge and clearly understand the displayed figures and their sources.
+Phase 9: Scheduler
+- Task:
+•	Implement an automated data-refresh mechanism.
+•	Use a scheduled GitHub Actions workflow to trigger the refresh process.
+•	Configure a weekly refresh schedule.
+•	Retrieve updated information only from the predefined Groww pages, subject to permitted access.
+•	Validate and clean refreshed data.
+•	Compare updated records with previously stored values.
+•	Update the cleaned CSV and source metadata.
+•	Rebuild or update the ChromaDB collection when data changes.
+•	Record:
+o	Last successful refresh date.
+o	Last attempted refresh date.
+o	Updated fund records.
+o	Failed URLs.
+o	Data changes.
+•	Preserve the previous valid dataset if a refresh fails.
+•	Display refresh status in the Streamlit dashboard.
+- Goal: Keep mutual fund information updated automatically while maintaining data accuracy and source traceability.
+- Exit Criteria: The scheduled workflow executes successfully, updates changed records, preserves previous valid data on failure, and displays the latest successful refresh date.
+Phase 10: Testing
+- Task:
+•	Perform at least 20 test cases covering:
+Fund Comparison Tests
+•	Compare HDFC Defence Fund and HDFC Equity Fund.
+•	Compare HDFC Mid Cap Fund and HDFC Short Term Fund.
+•	Compare 3 different loaded funds.
+•	Compare expense ratios.
+•	Compare historical returns.
+•	Compare minimum SIP amounts.
+•	Compare risk levels.
+•	Compare top holdings.
+Data Validation Tests
+•	Missing expense ratio.
+•	Missing NAV.
+•	Missing historical returns.
+•	Duplicate fund URLs.
+•	Outdated financial information.
+•	Incorrect numerical formats.
+•	Missing source dates.
+Guardrail Tests
+•	Compare an unloaded mutual fund.
+•	Request comparison of 4 funds.
+•	Ask which fund is better.
+•	Ask which fund to buy.
+•	Request future return predictions.
+•	Attempt prompt injection.
+•	Request information from an external website.
+System Tests
+•	Groq API failure.
+•	ChromaDB retrieval failure.
+•	Scheduler failure.
+•	Application restart and data recovery.
+•	Invalid and empty user queries.
+- Goal: Verify data accuracy, retrieval quality, system reliability and guardrail enforcement.
+- Exit Criteria: At least 20 test cases pass with zero fabricated financial figures, correct source attribution, accurate fund validation and no investment recommendations.
+Phase 11: Deploy on Render
+- Task:
+•	Finalize requirements.txt.
+•	Configure the Streamlit application for Render.
+•	Push the complete project to GitHub.
+•	Create a Render free web service.
+•	Configure GROQ_API_KEY using Render environment variables.
+•	Configure application startup and health checks.
+•	Ensure the cleaned dataset is available during deployment.
+•	Initialize or restore ChromaDB during application startup.
+•	Test the public Render URL.
+•	Verify application memory usage under the 512 MB limit.
+•	Test cold-start and warm-response performance.
+•	Verify scheduled refresh through GitHub Actions.
+- Goal: Deploy FundCompare as a publicly accessible application using free hosting services.

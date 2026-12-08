@@ -1,0 +1,31 @@
+FundCompare — Data Sources and Credits
+=============================================
+Retrieval Timestamp (IST): 2026-12-08T20:20:37+05:30
+Exclusive Data Provider: Groww (https://groww.in)
+
+Supplied Mutual Fund URLs:
+  1. https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth
+  2. https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+  3. https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+  4. https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth
+  5. https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth  [DUPLICATE of Mutual Fund 4 — excluded from cleaned CSV; Fund 5 URL pending]
+
+Loaded Unique Funds Summary:
+  - Slot 1: HDFC Defence Fund Direct Growth (ISIN: INF179KC1GI5, Scheme Code: 151750)
+    Source URL: https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth
+    Dates: NAV as of 2026-12-07 | Expense Ratio as of 2026-12-04 | Portfolio as of 2026-10-31
+  - Slot 2: HDFC Flexi Cap Direct Plan Growth (ISIN: INF179K01UT0, Scheme Code: 118955)
+    Source URL: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+    Dates: NAV as of 2026-12-07 | Expense Ratio as of 2026-12-04 | Portfolio as of 2026-10-31
+  - Slot 3: HDFC Mid Cap Fund Direct Growth (ISIN: INF179K01XQ0, Scheme Code: 118989)
+    Source URL: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    Dates: NAV as of 2026-12-07 | Expense Ratio as of 2026-12-04 | Portfolio as of 2026-10-31
+  - Slot 4: HDFC Short Term Fund Direct Plan Growth (ISIN: INF179K01YM7, Scheme Code: 119016)
+    Source URL: https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth
+    Dates: NAV as of 2026-12-07 | Expense Ratio as of 2026-12-04 | Portfolio as of 2026-10-31
+
+Data Handling Notes:
+  - All financial figures are sourced strictly from the Groww pages listed above.
+  - Unavailable or blocked fields (e.g., 5Y return for funds <5 years old, blocked lump sum for HDFC Defence Fund) are stored as 'Not Available', never as 0.
+  - HDFC Equity Fund Direct Growth URL (https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth) corresponds to the renamed scheme 'HDFC Flexi Cap Direct Plan Growth'.
+  - Mutual Fund 5 duplicates Mutual Fund 4's URL and is flagged as pending until a distinct 5th Groww URL is supplied.

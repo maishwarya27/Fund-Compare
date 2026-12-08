@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: fundcompare
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r requirements.txt
+    startCommand: gunicorn src.server:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_FALLBACK_MODEL
+        value: llama-3.1-8b-instant
+      - key: GROQ_TEMPERATURE
+        value: "0.2"
+      - key: GROQ_MAX_TOKENS
+        value: "500"
+      - key: GROQ_TIMEOUT_SECONDS
+        value: "20"
+      - key: EMBEDDING_MODEL
+        value: BAAI/bge-small-en-v1.5
+      - key: CHROMA_COLLECTION
+        value: mutual_funds
+      - key: SESSION_TTL_MINUTES
+        value: "30"

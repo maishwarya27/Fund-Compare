@@ -1,0 +1,9 @@
+# FundCompare — Free-Tier Dependencies (No PyTorch / No sentence-transformers)
+fastembed
+chromadb
+groq
+python-dotenv
+flask
+gunicorn
+streamlit
+pytest
