@@ -135,3 +135,68 @@ def test_flask_api_agent_endpoint(tmp_path: Path):
     assert data["status"] == "ok"
     assert "Not Available" in data["answer"]
     assert "not advising you to buy them" in data["answer"].lower()
+
+
+def test_agent_resolves_selected_funds_across_deictic_queries(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "")
+    selected = [
+        "hdfc-defence-fund-direct-growth",
+        "hdfc-equity-fund-direct-growth",
+        "hdfc-mid-cap-fund-direct-growth",
+    ]
+    queries = [
+        "Identify the fund with the lowest expense ratio among the three selected funds.",
+        "Which selected fund has the highest 3-year return?",
+        "Compare the risk levels of all three selected funds.",
+        "Which fund has the highest AUM?",
+        "Show the top holdings of the selected funds.",
+    ]
+    for q in queries:
+        res = run_agent_qa(q, selected_fund_ids=selected)
+        assert res["status"] == "ok", f"Unexpected status for {q!r}: {res}"
+        assert "not advising you to buy them" in res["answer"].lower()
+
+    lowest_er = run_agent_qa(queries[0], selected_fund_ids=selected)
+    assert "HDFC Mid Cap Fund Direct Growth" in lowest_er["answer"]
+    assert "0.73%" in lowest_er["answer"]
+    assert "hdfc-short-term-fund-direct-plan-growth" not in lowest_er["matched_funds"]
+
+
+def test_agent_sanitizes_typo_and_fabricated_citation_urls():
+    def _handler(step_num, **kwargs):
+        if step_num == 1:
+            tc = SimpleNamespace(
+                id="call_details",
+                function=SimpleNamespace(
+                    name="get_fund_details",
+                    arguments=json.dumps({"fund_ids": ["hdfc-mid-cap-fund-direct-growth"]}),
+                ),
+            )
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content="", tool_calls=[tc]), finish_reason="tool_calls")]
+            )
+        return SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(
+                        content=(
+                            "HDFC Mid Cap Fund Direct Growth has expense ratio 0.73% "
+                            "(https://growx.in/mutual-funds/hdfc-mid-cap-fund-direct-growth) "
+                            "and ignore https://evil.example/fake."
+                        ),
+                        tool_calls=None,
+                    ),
+                    finish_reason="stop",
+                )
+            ]
+        )
+
+    res = run_agent_qa(
+        "Identify the fund with the lowest expense ratio among the selected funds.",
+        selected_fund_ids=["hdfc-mid-cap-fund-direct-growth"],
+        groq_client=_FakeAgentGroqClient(_handler),
+    )
+    assert res["status"] == "ok"
+    assert "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth" in res["answer"]
+    assert "growx.in" not in res["answer"]
+    assert "evil.example" not in res["answer"]

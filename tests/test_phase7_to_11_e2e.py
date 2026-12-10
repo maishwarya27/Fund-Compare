@@ -31,9 +31,13 @@ class _MockGroqClient:
 
 
 def _make_test_client(tmp_path: Path, groq_reply: str | None = None):
+    from src.phase1_data_loader import load_cleaned_funds
+    rows = {r["fund_id"]: r for r in load_cleaned_funds()}
+    d = rows["hdfc-defence-fund-direct-growth"]
+    f = rows["hdfc-equity-fund-direct-growth"]
     reply = groq_reply or (
-        "HDFC Defence Fund Direct Growth has an expense ratio of 0.89% and 1Y return of 34.59%, "
-        "while HDFC Flexi Cap Direct Plan Growth has an expense ratio of 0.74% and 1Y return of 7.51%."
+        f"HDFC Defence Fund Direct Growth has an expense ratio of {d['expense_ratio_pct']}% and 1Y return of {d['return_1y_pct']}%, "
+        f"while HDFC Flexi Cap Direct Plan Growth has an expense ratio of {f['expense_ratio_pct']}% and 1Y return of {f['return_1y_pct']}%."
     )
     client = create_app(
         status_path=tmp_path / "scheduler_status.json",

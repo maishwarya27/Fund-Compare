@@ -31,16 +31,21 @@ def test_each_chunk_has_all_nine_sections_and_metadata():
 
 
 def test_not_available_and_exact_figures_preserved():
+    from src.phase1_data_loader import load_cleaned_funds
+    from src.config import CLEANED_CSV_PATH
+    rows = {r["fund_id"]: r for r in load_cleaned_funds(CLEANED_CSV_PATH)}
     chunks = {c["id"]: c for c in load_fund_chunks(CHUNKS_JSONL_PATH)}
 
+    d_row = rows["hdfc-defence-fund-direct-growth"]
     defence_text = chunks["hdfc-defence-fund-direct-growth"]["text"]
-    assert "NAV: INR 32.323 (As of 2026-12-07)" in defence_text
+    assert f"NAV: INR {d_row['nav_inr']} (As of {d_row['nav_date']})" in defence_text
     assert "5Y: Not Available" in defence_text
     assert f"Min Lump Sum: {NOT_AVAILABLE}" in defence_text
 
+    f_row = rows["hdfc-equity-fund-direct-growth"]
     flexi_text = chunks["hdfc-equity-fund-direct-growth"]["text"]
     assert "Former Name: HDFC Equity Fund" in flexi_text
-    assert "Expense Ratio: 0.74% (As of 2026-12-04)" in flexi_text
+    assert f"Expense Ratio: {f_row['expense_ratio_pct']}% (As of {f_row['expense_ratio_as_of_date']})" in flexi_text
 
 
 def test_empty_or_missing_csv_raises(tmp_path: Path):

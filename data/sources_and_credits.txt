@@ -1,6 +1,6 @@
 FundCompare — Data Sources and Credits
 =============================================
-Retrieval Timestamp (IST): 2026-12-08T20:20:37+05:30
+Retrieval Timestamp (IST): 2026-12-10T18:07:18+05:30
 Exclusive Data Provider: Groww (https://groww.in)
 
 Supplied Mutual Fund URLs:
@@ -13,16 +13,16 @@ Supplied Mutual Fund URLs:
 Loaded Unique Funds Summary:
   - Slot 1: HDFC Defence Fund Direct Growth (ISIN: INF179KC1GI5, Scheme Code: 151750)
     Source URL: https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth
-    Dates: NAV as of 2026-12-07 | Expense Ratio as of 2026-12-04 | Portfolio as of 2026-10-31
+    Dates: NAV as of 2026-12-09 | Expense Ratio as of 2026-12-08 | Portfolio as of 2026-11-30
   - Slot 2: HDFC Flexi Cap Direct Plan Growth (ISIN: INF179K01UT0, Scheme Code: 118955)
     Source URL: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
-    Dates: NAV as of 2026-12-07 | Expense Ratio as of 2026-12-04 | Portfolio as of 2026-10-31
+    Dates: NAV as of 2026-12-09 | Expense Ratio as of 2026-12-08 | Portfolio as of 2026-11-30
   - Slot 3: HDFC Mid Cap Fund Direct Growth (ISIN: INF179K01XQ0, Scheme Code: 118989)
     Source URL: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
-    Dates: NAV as of 2026-12-07 | Expense Ratio as of 2026-12-04 | Portfolio as of 2026-10-31
+    Dates: NAV as of 2026-12-09 | Expense Ratio as of 2026-12-08 | Portfolio as of 2026-11-30
   - Slot 4: HDFC Short Term Fund Direct Plan Growth (ISIN: INF179K01YM7, Scheme Code: 119016)
     Source URL: https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth
-    Dates: NAV as of 2026-12-07 | Expense Ratio as of 2026-12-04 | Portfolio as of 2026-10-31
+    Dates: NAV as of 2026-12-09 | Expense Ratio as of 2026-12-08 | Portfolio as of 2026-11-30
 
 Data Handling Notes:
   - All financial figures are sourced strictly from the Groww pages listed above.

@@ -322,6 +322,7 @@ def validate_answer_post_llm(
         **generation_result,
         "summary": summary,
         "sources": sources,
+        "is_live_ai": bool(generation_result.get("is_live_ai")) and len(flags) == 0,
         "guardrail_passed": len(flags) == 0,
         "guardrail_flags": flags,
         "freshness": freshness,

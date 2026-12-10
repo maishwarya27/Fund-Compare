@@ -86,6 +86,11 @@ AGENT_TOOL_SCHEMAS: list[dict[str, Any]] = [
             "parameters": {
                 "type": "object",
                 "properties": {
+                    "fund_ids": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Optional list of fund_id slugs to restrict filtering/sorting to (e.g., currently selected funds).",
+                    },
                     "category": {"type": "string", "description": "Optional category substring filter, e.g. 'Equity' or 'Debt'."},
                     "risk_level": {"type": "string", "description": "Optional riskometer substring filter, e.g. 'Moderate' or 'Very High'."},
                     "max_expense_ratio": {"type": "number", "description": "Optional maximum expense ratio percentage."},
@@ -212,6 +217,7 @@ def _execute_tool(
         )
 
     if name == "filter_and_suggest_funds":
+        allowed_ids = set(str(fid).strip() for fid in (args.get("fund_ids") or []) if str(fid).strip())
         cat_filter = str(args.get("category") or "").strip().lower()
         risk_filter = str(args.get("risk_level") or "").strip().lower()
         max_er = _num_or_none(args.get("max_expense_ratio"))
@@ -219,6 +225,8 @@ def _execute_tool(
 
         matched = []
         for r in rows:
+            if allowed_ids and r["fund_id"] not in allowed_ids:
+                continue
             cat_text = f"{r['category']} {r['sub_category']}".lower()
             if cat_filter and cat_filter not in cat_text:
                 continue
@@ -321,24 +329,86 @@ def _execute_tool(
 
 _GENERIC_QUERY_WORDS = {
     "a", "an", "the", "this", "that", "these", "those", "any", "each", "both", "all",
+    "one", "ones", "two", "three", "four", "five", "them", "their", "its", "it",
     "suggest", "find", "show", "give", "recommend", "pick", "list", "get", "check",
+    "identify", "compare", "comparison", "tell", "explain", "describe", "summarize",
+    "among", "between", "within", "across", "only", "currently", "present",
     "loaded", "verified", "groww", "available", "matching", "suitable", "eligible",
+    "selected", "select", "card", "cards", "option", "options",
     "mutual", "fund", "funds", "scheme", "schemes", "plan", "direct", "growth",
-    "low", "lowest", "lower", "high", "highest", "cheapest", "expense", "ratio", "fee", "fees",
-    "moderate", "very", "risk", "riskometer", "equity", "debt", "thematic", "short", "term",
-    "return", "returns", "1y", "3y", "5y", "sip", "min", "minimum", "aum", "nav", "top",
-    "which", "what", "with", "for", "from", "of", "in", "on", "to", "having", "under", "below",
+    "low", "lowest", "lower", "high", "highest", "higher", "cheapest", "largest",
+    "biggest", "smallest", "best", "better", "average",
+    "expense", "ratio", "ratios", "fee", "fees", "ter", "cost",
+    "moderate", "very", "risk", "risks", "riskometer", "level", "levels",
+    "equity", "debt", "thematic", "short", "term", "category", "benchmark", "manager",
+    "return", "returns", "year", "years", "1y", "3y", "5y", "sip", "min", "minimum",
+    "lump", "lumpsum", "sum", "exit", "load", "aum", "nav", "top", "holdings", "holding",
+    "portfolio", "allocation", "allocations", "details", "detail", "metrics", "metric",
+    "which", "what", "who", "how", "when", "where", "does", "do", "is", "are", "has", "have",
+    "with", "for", "from", "of", "in", "on", "to", "and", "or", "by", "about", "having", "under", "below",
 }
+
+
+def _resolve_valid_selected_ids(
+    selected_fund_ids: list[str] | None,
+    rows: list[dict[str, str]],
+) -> list[str]:
+    """Return deduplicated selected fund_ids that exist in the loaded dataset."""
+    loaded_ids = {r["fund_id"] for r in rows}
+    valid: list[str] = []
+    for fid in selected_fund_ids or []:
+        clean = str(fid or "").strip()
+        if clean and clean in loaded_ids and clean not in valid:
+            valid.append(clean)
+    return valid
 
 
 def _filter_real_unloaded_mentions(mentions: list[str]) -> list[str]:
     """Keep only mentions containing specific non-generic fund/AMC words."""
     real: list[str] = []
     for phrase in mentions:
-        words = [w for w in re.split(r"\s+", phrase.lower().strip()) if w]
-        if any(w not in _GENERIC_QUERY_WORDS for w in words):
+        words = [re.sub(r"[^a-z0-9]", "", w) for w in re.split(r"\s+", phrase.lower().strip())]
+        words = [w for w in words if w]
+        if words and any(w not in _GENERIC_QUERY_WORDS for w in words):
             real.append(phrase)
     return real
+
+
+_URL_RE = re.compile(r"https?://[^\s\)\]\}>,\"'【】]+")
+
+
+def _sanitize_agent_citations(answer: str, sources: list[dict[str, str]]) -> str:
+    """Validate all URLs in LLM output against verified Groww sources; fix typos or strip unknown links."""
+    canonical_urls = {s["source_url"] for s in sources if s.get("source_url")}
+    slug_to_url: dict[str, str] = {}
+    for s in sources:
+        url = s.get("source_url", "")
+        if not url:
+            continue
+        if s.get("fund_id"):
+            slug_to_url[s["fund_id"].lower()] = url
+        slug = url.rstrip("/").split("/")[-1].lower()
+        if slug:
+            slug_to_url[slug] = url
+
+    def _replace_url(match: re.Match[str]) -> str:
+        raw = match.group(0)
+        trailing = ""
+        while raw and raw[-1] in ".,;:!?)】]":
+            trailing = raw[-1] + trailing
+            raw = raw[:-1]
+        if raw in canonical_urls:
+            return raw + trailing
+        slug = raw.rstrip("/").split("/")[-1].lower()
+        if slug in slug_to_url:
+            return slug_to_url[slug] + trailing
+        return ""
+
+    cleaned = _URL_RE.sub(_replace_url, answer)
+    cleaned = re.sub(r"\(\s*\)", "", cleaned)
+    cleaned = re.sub(r"\[\s*\]", "", cleaned)
+    cleaned = re.sub(r"【\s*source_url:\s*】", "", cleaned, flags=re.I)
+    return re.sub(r"[ \t]{2,}", " ", cleaned).strip()
 
 
 def _validate_agent_question(question: str) -> dict[str, Any]:
@@ -466,9 +536,12 @@ def _deterministic_agent_fallback(
         cat_filter = "Equity"
 
     if sort_by or risk_filter or cat_filter or "suggest" in q_low or "which fund" in q_low:
+        valid_sel = _resolve_valid_selected_ids(selected_fund_ids, rows)
+        scoped_ids = matched_ids or valid_sel
         tool_args = {
             k: v
             for k, v in {
+                "fund_ids": scoped_ids or None,
                 "category": cat_filter,
                 "risk_level": risk_filter,
                 "sort_by": sort_by or "expense_ratio_asc",
@@ -557,13 +630,14 @@ def run_agent_qa(
         }
 
     rows = load_cleaned_funds(csv_path)
+    valid_selected_ids = _resolve_valid_selected_ids(selected_fund_ids, rows)
     matched_ids_in_q, raw_unloaded_mentions, pending_slot5 = resolve_funds_in_query(question, rows)
     unloaded_mentions = _filter_real_unloaded_mentions(raw_unloaded_mentions)
     if pending_slot5 or unloaded_mentions:
         fb_answer, fb_steps, fb_matched = _deterministic_agent_fallback(
             question,
             rows=rows,
-            selected_fund_ids=selected_fund_ids,
+            selected_fund_ids=valid_selected_ids,
             chroma_dir=chroma_dir,
             collection_name=collection_name,
             model_name=embedding_model,
@@ -584,7 +658,7 @@ def run_agent_qa(
         fb_answer, fb_steps, fb_matched = _deterministic_agent_fallback(
             question,
             rows=rows,
-            selected_fund_ids=selected_fund_ids,
+            selected_fund_ids=valid_selected_ids,
             chroma_dir=chroma_dir,
             collection_name=collection_name,
             model_name=embedding_model,
@@ -596,6 +670,7 @@ def run_agent_qa(
             "matched_funds": [r["fund_id"] for r in fb_matched],
             "sources": _build_sources(fb_matched),
             "model_used": "python-agent-fallback",
+            "is_live_ai": False,
             "disclaimer": AGENT_DISCLAIMER_TEXT,
         }
 
@@ -608,15 +683,20 @@ def run_agent_qa(
         if role in ("user", "assistant") and content:
             base_messages.append({"role": role, "content": content})
 
+    target_ids = matched_ids_in_q or valid_selected_ids
     sel_note = (
-        f"\nCurrently selected fund cards in UI: {', '.join(selected_fund_ids)}"
-        if selected_fund_ids
+        f"\nTarget selected fund_ids in scope (use get_fund_details on these fund_ids; "
+        f"do not call list_loaded_funds unless needed): {', '.join(target_ids)}"
+        if target_ids
         else ""
     )
     base_messages.append({"role": "user", "content": f"{question.strip()}{sel_note}"})
 
-    # Prefer llama-3.1-8b-instant or gpt-oss-20b cleanly; if tool calling fails on one, try next
-    candidate_models = list(dict.fromkeys([model, fallback_model]))
+    candidate_models = (
+        list(dict.fromkeys([model, fallback_model]))
+        if groq_client is not None
+        else list(dict.fromkeys([model, "openai/gpt-oss-120b", "qwen/qwen3.8-27b", fallback_model]))
+    )
     for candidate_model in candidate_models:
         messages = list(base_messages)
         steps_taken: list[dict[str, Any]] = []
@@ -692,15 +772,18 @@ def run_agent_qa(
                 final_text = (msg.content or "").strip()
                 if final_text:
                     used_rows = touched_rows or [
-                        r for r in rows if r["fund_id"] in matched_ids_in_q
+                        r for r in rows if r["fund_id"] in target_ids
                     ] or rows
+                    built_sources = _build_sources(used_rows)
+                    sanitized_text = _sanitize_agent_citations(final_text, built_sources)
                     return {
                         "status": "ok",
-                        "answer": _ensure_agent_disclaimer(final_text),
+                        "answer": _ensure_agent_disclaimer(sanitized_text),
                         "steps_taken": steps_taken,
                         "matched_funds": list(dict.fromkeys(r["fund_id"] for r in used_rows)),
-                        "sources": _build_sources(used_rows),
+                        "sources": built_sources,
                         "model_used": candidate_model,
+                        "is_live_ai": True,
                         "disclaimer": AGENT_DISCLAIMER_TEXT,
                     }
         except Exception:
@@ -722,5 +805,6 @@ def run_agent_qa(
         "matched_funds": [r["fund_id"] for r in fb_matched],
         "sources": _build_sources(fb_matched),
         "model_used": "python-agent-fallback",
+        "is_live_ai": False,
         "disclaimer": AGENT_DISCLAIMER_TEXT,
     }

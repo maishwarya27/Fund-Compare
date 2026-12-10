@@ -139,9 +139,13 @@ def test_ec35_post_llm_replaces_advisory_leakage():
 
 
 def test_ec36_ec37_verified_summary_gets_sources_disclaimer_and_stale_flag():
+    from src.phase1_data_loader import load_cleaned_funds
+    rows = {r["fund_id"]: r for r in load_cleaned_funds()}
+    d = rows["hdfc-defence-fund-direct-growth"]
+    f = rows["hdfc-equity-fund-direct-growth"]
     fake_client = _FakeGroqClient(
-        "HDFC Defence Fund Direct Growth has an expense ratio of 0.89% and 1Y return of 34.59%, "
-        "while HDFC Flexi Cap Direct Plan Growth has an expense ratio of 0.74% and 1Y return of 7.51%."
+        f"HDFC Defence Fund Direct Growth has an expense ratio of {d['expense_ratio_pct']}% and 1Y return of {d['return_1y_pct']}%, "
+        f"while HDFC Flexi Cap Direct Plan Growth has an expense ratio of {f['expense_ratio_pct']}% and 1Y return of {f['return_1y_pct']}%."
     )
     res = run_guarded_comparison(
         "Compare HDFC Defence Fund and HDFC Equity Fund on expense ratio and returns",

@@ -2,10 +2,10 @@
   "status": "Healthy",
   "schedule_cadence": "Weekly",
   "cron": "30 7 * * 0",
-  "last_successful_refresh": "2026-12-08T20:34:09+05:30",
-  "last_successful_refresh_display": "2026-12-08 20:34 IST",
-  "last_attempted_refresh": "2026-12-08T20:34:09+05:30",
-  "last_attempted_refresh_display": "2026-12-08 20:34 IST",
+  "last_successful_refresh": "2026-12-10T19:06:28+05:30",
+  "last_successful_refresh_display": "2026-12-10 19:06 IST",
+  "last_attempted_refresh": "2026-12-10T19:06:28+05:30",
+  "last_attempted_refresh_display": "2026-12-10 19:06 IST",
   "next_scheduled_refresh": "2026-12-13 13:06 IST",
   "loaded_funds_count": 4,
   "expected_funds_count": 5,
@@ -22,9 +22,9 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth",
       "status": "200 OK \u00b7 Loaded",
       "is_loaded": true,
-      "nav_date": "2026-12-07",
-      "expense_ratio_as_of_date": "2026-12-04",
-      "portfolio_as_of_date": "2026-10-31",
+      "nav_date": "2026-12-09",
+      "expense_ratio_as_of_date": "2026-12-08",
+      "portfolio_as_of_date": "2026-11-30",
       "notes": "Min Lump Sum: Not Available \u00b7 5Y Return: Not Available"
     },
     {
@@ -34,9 +34,9 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
       "status": "200 OK \u00b7 Loaded",
       "is_loaded": true,
-      "nav_date": "2026-12-07",
-      "expense_ratio_as_of_date": "2026-12-04",
-      "portfolio_as_of_date": "2026-10-31",
+      "nav_date": "2026-12-09",
+      "expense_ratio_as_of_date": "2026-12-08",
+      "portfolio_as_of_date": "2026-11-30",
       "notes": "All fields present (aka HDFC Equity Fund)"
     },
     {
@@ -46,9 +46,9 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
       "status": "200 OK \u00b7 Loaded",
       "is_loaded": true,
-      "nav_date": "2026-12-07",
-      "expense_ratio_as_of_date": "2026-12-04",
-      "portfolio_as_of_date": "2026-10-31",
+      "nav_date": "2026-12-09",
+      "expense_ratio_as_of_date": "2026-12-08",
+      "portfolio_as_of_date": "2026-11-30",
       "notes": "All fields present"
     },
     {
@@ -58,9 +58,9 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth",
       "status": "200 OK \u00b7 Loaded",
       "is_loaded": true,
-      "nav_date": "2026-12-07",
-      "expense_ratio_as_of_date": "2026-12-04",
-      "portfolio_as_of_date": "2026-10-31",
+      "nav_date": "2026-12-09",
+      "expense_ratio_as_of_date": "2026-12-08",
+      "portfolio_as_of_date": "2026-11-30",
       "notes": "All fields present"
     },
     {
@@ -77,22 +77,6 @@
     }
   ],
   "refresh_history": [
-    {
-      "timestamp": "2026-12-08T15:00:51+05:30",
-      "status": "Healthy",
-      "updated_fund_records": 0,
-      "failed_urls_count": 0,
-      "reembedded": false,
-      "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
-    },
-    {
-      "timestamp": "2026-12-08T15:00:55+05:30",
-      "status": "Healthy",
-      "updated_fund_records": 0,
-      "failed_urls_count": 0,
-      "reembedded": false,
-      "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
-    },
     {
       "timestamp": "2026-12-08T15:34:48+05:30",
       "status": "Healthy",
@@ -151,6 +135,22 @@
     },
     {
       "timestamp": "2026-12-08T20:34:09+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 0,
+      "failed_urls_count": 0,
+      "reembedded": false,
+      "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
+    },
+    {
+      "timestamp": "2026-12-10T18:07:14+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 4,
+      "failed_urls_count": 0,
+      "reembedded": true,
+      "message": "Refreshed 4 funds; updated 4 changed record(s) and ChromaDB."
+    },
+    {
+      "timestamp": "2026-12-10T19:06:28+05:30",
       "status": "Healthy",
       "updated_fund_records": 0,
       "failed_urls_count": 0,

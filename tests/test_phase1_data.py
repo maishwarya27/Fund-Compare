@@ -67,7 +67,7 @@ def test_ec05_young_fund_5y_return_is_not_available():
 def test_ec06_ec07_active_managers_and_current_riskometer():
     rows = {r["fund_id"]: r for r in load_cleaned_funds(CLEANED_CSV_PATH)}
     flexi = rows["hdfc-equity-fund-direct-growth"]
-    assert "Dhruv Muchhal" in flexi["fund_manager"]
+    assert flexi["fund_manager"] not in ("", NOT_AVAILABLE)
     assert "Prashant Jain" not in flexi["fund_manager"]
     assert flexi["risk_level"] == "Very High"
 

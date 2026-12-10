@@ -222,6 +222,7 @@ def generate_comparison_summary(
             "status": "fallback_no_api_key",
             "summary": fallback_text,
             "model_used": None,
+            "is_live_ai": False,
             "temperature": temperature,
             "max_tokens": max_tokens,
             "records": records,
@@ -236,8 +237,13 @@ def generate_comparison_summary(
         "Provide a concise, neutral factual comparison summary strictly from the context above."
     )
 
+    model_candidates = (
+        list(dict.fromkeys([model, fallback_model]))
+        if groq_client is not None
+        else list(dict.fromkeys([model, "openai/gpt-oss-120b", "qwen/qwen3.8-27b", fallback_model]))
+    )
     last_error: Exception | None = None
-    for candidate_model in dict.fromkeys([model, fallback_model]):
+    for candidate_model in model_candidates:
         try:
             content, finish_reason = _call_groq_chat(
                 client,
@@ -257,6 +263,7 @@ def generate_comparison_summary(
                 "status": "ok",
                 "summary": content,
                 "model_used": candidate_model,
+                "is_live_ai": True,
                 "temperature": temperature,
                 "max_tokens": max_tokens,
                 "records": records,
@@ -274,6 +281,7 @@ def generate_comparison_summary(
         "status": "fallback_api_error",
         "summary": fallback_text,
         "model_used": None,
+        "is_live_ai": False,
         "temperature": temperature,
         "max_tokens": max_tokens,
         "error": str(last_error),

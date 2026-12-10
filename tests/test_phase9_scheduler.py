@@ -49,8 +49,8 @@ def test_scheduler_detects_changed_nav_and_upserts_without_duplicates(tmp_path: 
         slug = url.rstrip("/").split("/")[-1]
         html = (p["raw_dir"] / f"{slug}.html").read_text(encoding="utf-8")
         if slug == "hdfc-defence-fund-direct-growth":
-            # Mutate NAV inside __NEXT_DATA__ JSON cleanly
-            html = re.sub(r'"nav":\s*32\.323', '"nav": 33.125', html, count=1)
+            # Mutate NAV inside __NEXT_DATA__ JSON cleanly regardless of current value
+            html = re.sub(r'"nav":\s*[0-9]+(?:\.[0-9]+)?', '"nav": 33.125', html, count=1)
         dest.write_text(html, encoding="utf-8")
 
     res = run_scheduled_refresh(

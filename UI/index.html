@@ -158,6 +158,22 @@
       animation: fcBarReveal 380ms cubic-bezier(0.2, 0, 0, 1) both;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id],
+    article[id],
+    [id$="-heading"] {
+      scroll-margin-top: 88px;
+    }
+
+    .nav-pill-active {
+      border-color: #10B981 !important;
+      background-color: rgba(16, 185, 129, 0.15) !important;
+      color: #6FFBBE !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       .fc-enter,
@@ -211,30 +227,38 @@
           </div>
         </div>
 
-        <!-- Top Section Navigation Buttons (Matching Image 1 Button Design) -->
-        <nav aria-label="Quick section navigation" class="flex flex-wrap items-center gap-gutter-sm">
-          <a href="#hero-heading"
-            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="quick-nav"
+          class="md:hidden inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">menu</span>
+          <span>Menu</span>
+        </button>
+
+        <!-- Top Section Navigation Buttons -->
+        <nav id="quick-nav" aria-label="Quick section navigation"
+          class="hidden md:flex flex-wrap items-center gap-gutter-sm w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-outline-variant/60">
+          <a href="#hero-heading" data-nav-target="hero-heading"
+            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">search</span>
             <span>Query</span>
           </a>
-          <a href="#fund-selector-heading"
-            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <a href="#fund-selector-heading" data-nav-target="fund-selector-heading"
+            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">view_module</span>
             <span>Fund Selector</span>
           </a>
-          <a href="#comparison-section"
-            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <a href="#comparison-section" data-nav-target="comparison-section"
+            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">compare_arrows</span>
             <span>Comparison &amp; Charts</span>
           </a>
-          <a href="#ai-answer-section"
-            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <a href="#ai-answer-section" data-nav-target="ai-answer-section"
+            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">smart_toy</span>
             <span>Grounded AI &amp; Agent</span>
           </a>
-          <a href="#scheduler-heading"
-            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <a href="#scheduler-heading" data-nav-target="scheduler-heading"
+            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schedule</span>
             <span>Scheduler</span>
           </a>
@@ -473,12 +497,18 @@
         <!-- Expandable Top 5 Holdings Cards -->
         <div class="flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <h3 data-design-text-token="headline-lg"
-              class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">Top 5
-              Holdings per
-              Selected Fund</h3>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Expand each
-              fund card to inspect Company, Sector, and Corpus %</span>
+            <div>
+              <h3 data-design-text-token="headline-lg"
+                class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">Top 5
+                Holdings per Selected Fund</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Expand each
+                fund card to inspect Company, Sector, Corpus %, Source, and Portfolio As-Of Date</span>
+            </div>
+            <button id="toggle-all-holdings-btn" type="button"
+              class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-label-md text-secondary hover:border-secondary transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">unfold_more</span>
+              <span id="toggle-all-holdings-text">Expand All</span>
+            </button>
           </div>
           <div id="holdings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-start">
           </div>
@@ -521,6 +551,11 @@
             <div class="rounded bg-surface-container-low/60 border border-outline-variant px-gutter-md py-gutter-md">
               <span data-design-text-token="label-md"
                 class="font-label text-label-md text-primary block mb-gutter-xs">Grounded Summary</span>
+              <div id="ai-loading-skeleton" class="hidden space-y-2 py-1" aria-hidden="true">
+                <div class="h-4 w-3/4 rounded bg-surface-container-high animate-pulse"></div>
+                <div class="h-4 w-full rounded bg-surface-container-high animate-pulse"></div>
+                <div class="h-4 w-5/6 rounded bg-surface-container-high animate-pulse"></div>
+              </div>
               <div id="ai-answer-text" data-design-text-token="body-lg"
                 class="font-body text-body-lg text-on-surface text-pretty break-words space-y-2">
                 Loading verified Groww fund comparison...
@@ -559,10 +594,17 @@
                   matching fund suggestions</p>
               </div>
             </div>
-            <span id="agent-model-pill" data-design-text-token="label-md"
-              class="font-label text-label-md text-on-primary-container px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-primary/40">
-              Tool-Calling Agent Ready
-            </span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="agent-model-pill" data-design-text-token="label-md"
+                class="font-label text-label-md text-on-primary-container px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-primary/40">
+                Tool-Calling Agent Ready
+              </span>
+              <button id="agent-clear-btn" type="button"
+                class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-label-sm text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">delete_sweep</span>
+                <span>Clear Chat</span>
+              </button>
+            </div>
           </header>
 
           <div id="agent-messages" class="flex flex-col gap-gutter-sm max-h-[380px] overflow-y-auto pr-1">
@@ -661,8 +703,8 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
             <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">event_repeat</span>
             <div>
               <span data-design-text-token="label-md"
@@ -672,7 +714,17 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">upcoming</span>
+            <div>
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-on-surface-variant block">Next Scheduled Refresh</span>
+              <span id="sched-next-refresh" data-design-text-token="mono-md"
+                class="font-mono text-mono-md text-on-surface tabular-nums">Loading...</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
             <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true"
               style="font-variation-settings: 'FILL' 1;">task_alt</span>
             <div>
@@ -683,7 +735,17 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">verified</span>
+            <div>
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-on-surface-variant block">Data Freshness</span>
+              <span id="sched-data-freshness" data-design-text-token="mono-md"
+                class="font-mono text-mono-md text-on-surface tabular-nums">Checking...</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
             <span class="material-symbols-outlined text-on-surface-variant text-title-lg"
               aria-hidden="true">history</span>
             <div>
@@ -694,7 +756,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
             <span id="sched-log-icon" class="material-symbols-outlined text-warning text-title-lg"
               aria-hidden="true">fact_check</span>
             <div class="min-w-0">
@@ -705,6 +767,7 @@
             </div>
           </div>
         </div>
+        <div id="sched-history-list" class="text-body-sm text-on-surface-variant font-mono border-t border-outline-variant/60 pt-gutter-sm hidden"></div>
       </section>
 
     </main>
@@ -729,6 +792,11 @@
 
   </div>
 
+  <!-- Interactive Chart Tooltip -->
+  <div id="fc-chart-tooltip" role="tooltip"
+    class="hidden fixed z-50 pointer-events-none rounded bg-surface-container-highest border border-primary/50 px-3 py-2 shadow-lg text-body-sm text-on-surface max-w-xs">
+  </div>
+
   <script>
     (function () {
       const API_BASE = (() => {
@@ -750,6 +818,7 @@
         expandedHoldings: {},
         hintTimer: null,
         agentHistory: [],
+        compareAbort: null,
       };
 
       const gridEl = document.getElementById('fund-cards-grid');
@@ -766,6 +835,8 @@
       const queryInput = document.getElementById('nl-query-input');
       const aiQuestionEl = document.getElementById('ai-question-text');
       const aiAnswerEl = document.getElementById('ai-answer-text');
+      const aiLoadingSkeletonEl = document.getElementById('ai-loading-skeleton');
+      const chartTooltipEl = document.getElementById('fc-chart-tooltip');
       const aiSourcesBarEl = document.getElementById('ai-sources-bar');
       const aiStatusPillEl = document.getElementById('ai-status-pill');
       const noResultsPanelEl = document.getElementById('no-results-panel');
@@ -917,6 +988,10 @@
             ? 'bg-primary-container/25 backdrop-blur-md border border-primary ring-1 ring-primary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:-translate-y-0.5 active:scale-[0.99] transition-[transform,colors] duration-state-change h-full'
             : 'bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:border-secondary hover:-translate-y-0.5 active:scale-[0.99] transition-[transform,colors] duration-state-change h-full';
 
+          const navNum = numOrNull(fund.nav_inr);
+          const terNum = numOrNull(fund.expense_ratio_pct);
+          const r3yNum = numOrNull(fund.return_3y_pct);
+
           return `
             <div
               role="button"
@@ -930,8 +1005,9 @@
             >
               <div class="flex flex-col gap-gutter-sm">
                 <div class="flex items-start justify-between gap-gutter-xs">
-                  <div class="flex items-center gap-gutter-xs">
-                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Mutual Fund ${escapeHtml(fund.fund_slot)}</span>
+                  <div class="flex items-center gap-gutter-xs flex-wrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Slot ${escapeHtml(fund.fund_slot)}</span>
+                    ${isSelected ? '<span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-sm">Selected</span>' : ''}
                     ${fund.is_custom ? '<span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/40 font-label text-label-sm">Custom</span>' : ''}
                   </div>
                   <div class="flex items-center gap-1">
@@ -943,12 +1019,27 @@
                 </div>
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance break-words">${escapeHtml(fund.scheme_name)}</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${escapeHtml(fund.category)} • ${escapeHtml(fund.sub_category)}</p>
+
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                  <div class="rounded bg-surface-container-low/90 border border-outline-variant/60 px-2 py-1">
+                    <span class="block text-[10px] text-on-surface-variant">NAV</span>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums">${navNum !== null ? `₹${navNum.toFixed(2)}` : 'N/A'}</span>
+                  </div>
+                  <div class="rounded bg-surface-container-low/90 border border-outline-variant/60 px-2 py-1">
+                    <span class="block text-[10px] text-on-surface-variant">TER</span>
+                    <span class="font-mono text-mono-sm text-secondary tabular-nums">${terNum !== null ? `${terNum.toFixed(2)}%` : 'N/A'}</span>
+                  </div>
+                  <div class="rounded bg-surface-container-low/90 border border-outline-variant/60 px-2 py-1">
+                    <span class="block text-[10px] text-on-surface-variant">3Y Ret</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums">${r3yNum !== null ? `${r3yNum.toFixed(1)}%` : 'N/A'}</span>
+                  </div>
+                </div>
               </div>
-              <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-md" class="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full border font-label text-label-md ${riskClasses}">
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-2 flex-wrap">
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border font-label text-label-sm ${riskClasses}">
                   Risk: ${escapeHtml(risk)}
                 </span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">As of: ${escapeHtml(fund.last_updated_date || fund.nav_date)}</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${escapeHtml(fund.last_updated_date || fund.nav_date)}</span>
               </div>
             </div>
           `;
@@ -1030,7 +1121,7 @@
 
         theadEl.innerHTML = `
           <tr>
-            <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant">
+            <th scope="col" class="sticky left-0 z-10 bg-surface-container-high px-gutter-md py-gutter-sm text-on-surface-variant">
               <span data-design-text-token="label-md" class="font-label text-label-md">Metric</span>
             </th>
             ${selected.map((f, i) => `
@@ -1043,6 +1134,21 @@
             </th>
           </tr>
         `;
+
+        const extremumIndex = (key, mode) => {
+          const vals = selected.map((f) => numOrNull(f[key]));
+          const valid = vals.filter((v) => v !== null);
+          if (valid.length < 2) return -1;
+          const target = mode === 'min' ? Math.min(...valid) : Math.max(...valid);
+          return vals.filter((v) => v === target).length === 1 ? vals.indexOf(target) : -1;
+        };
+
+        const best1Y = extremumIndex('return_1y_pct', 'max');
+        const best3Y = extremumIndex('return_3y_pct', 'max');
+        const best5Y = extremumIndex('return_5y_pct', 'max');
+        const lowestTer = extremumIndex('expense_ratio_pct', 'min');
+        const largestAum = extremumIndex('aum_cr_inr', 'max');
+        const tagBadge = (txt) => ` <span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container border border-primary/40 font-label text-[10px]">${txt}</span>`;
 
         const rows = [
           {
@@ -1066,22 +1172,22 @@
           },
           {
             label: '1-Year Returns (%)',
-            cells: selected.map((f) => formatPctBadge(f.return_1y_pct)),
+            cells: selected.map((f, i) => formatPctBadge(f.return_1y_pct) + (i === best1Y ? tagBadge('Highest 1Y') : '')),
             diff: calcDiffPct(selected, 'return_1y_pct'),
           },
           {
             label: '3-Year Returns (%)',
-            cells: selected.map((f) => formatPctBadge(f.return_3y_pct)),
+            cells: selected.map((f, i) => formatPctBadge(f.return_3y_pct) + (i === best3Y ? tagBadge('Highest 3Y') : '')),
             diff: calcDiffPct(selected, 'return_3y_pct'),
           },
           {
             label: '5-Year Returns (%)',
-            cells: selected.map((f) => formatPctBadge(f.return_5y_pct)),
+            cells: selected.map((f, i) => formatPctBadge(f.return_5y_pct) + (i === best5Y ? tagBadge('Highest 5Y') : '')),
             diff: calcDiffPct(selected, 'return_5y_pct'),
           },
           {
             label: 'Expense Ratio (%)',
-            cells: selected.map((f) => formatPctBadge(f.expense_ratio_pct)),
+            cells: selected.map((f, i) => formatPctBadge(f.expense_ratio_pct) + (i === lowestTer ? tagBadge('Lowest Fee') : '')),
             diff: calcDiffPct(selected, 'expense_ratio_pct'),
           },
           {
@@ -1119,10 +1225,10 @@
           },
           {
             label: 'AUM (Cr INR)',
-            cells: selected.map((f) => {
+            cells: selected.map((f, i) => {
               const aum = numOrNull(f.aum_cr_inr);
               if (aum === null) return formatInrBadge(null);
-              return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">${aum.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
+              return `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">${aum.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>${i === largestAum ? tagBadge('Largest Scale') : ''}`;
             }),
             diff: (() => {
               const vals = selected.map((f) => numOrNull(f.aum_cr_inr));
@@ -1140,6 +1246,11 @@
             diff: '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">—</span>',
           },
           {
+            label: 'Benchmark',
+            cells: selected.map((f) => `<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant break-words">${escapeHtml(f.benchmark || 'Not Available')}</span>`),
+            diff: `<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${new Set(selected.map((f) => f.benchmark)).size === 1 ? 'Same Index' : 'Differs'}</span>`,
+          },
+          {
             label: 'Groww Source Link',
             cells: selected.map((f) => `<a href="${escapeHtml(f.source_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-label-md text-secondary hover:text-on-secondary-container underline underline-offset-2"><span data-design-text-token="label-md">Groww Page</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span></a>`),
             diff: '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Verified</span>',
@@ -1153,8 +1264,8 @@
 
         tbodyEl.innerHTML = rows.map((row) => `
           <tr class="hover:bg-surface-container-high/40 transition-colors duration-state-change">
-            <td class="px-gutter-md py-gutter-sm text-on-surface-variant whitespace-nowrap">
-              <span data-design-text-token="body-md" class="font-body text-body-md">${escapeHtml(row.label)}</span>
+            <td class="sticky left-0 z-10 bg-surface-container px-gutter-md py-gutter-sm text-on-surface-variant whitespace-nowrap">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium">${escapeHtml(row.label)}</span>
             </td>
             ${row.cells.map((cell) => `<td class="px-gutter-md py-gutter-sm">${cell}</td>`).join('')}
             <td class="px-gutter-md py-gutter-sm bg-secondary-container/10">${row.diff}</td>
@@ -1193,12 +1304,17 @@
           const val = numOrNull(f[p.key]);
           const widthPct = val !== null ? Math.max(6, Math.round((Math.max(0, val) / maxRet) * 100)) : 0;
           return `
-                  <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] items-center gap-gutter-sm">
+                  <div tabindex="0"
+                    class="fc-chart-bar-row grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] items-center gap-gutter-sm rounded px-1 py-0.5 hover:bg-surface-container-high/50 focus:outline-none focus:ring-1 focus:ring-secondary transition-colors"
+                    data-tt-fund="${escapeHtml(f.scheme_name)}"
+                    data-tt-metric="${escapeHtml(p.label)}"
+                    data-tt-value="${val !== null ? `${val.toFixed(2)}%` : 'Not Available'}"
+                    data-tt-date="${escapeHtml(f.returns_as_of_date || f.last_updated_date)}">
                     <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">${escapeHtml(f.fund_name)}</span>
                     <div class="h-3 rounded-full bg-surface-container-highest overflow-hidden">
                       ${val !== null ? `<div class="fc-bar-grow h-full rounded-full ${barColors[i]}" style="width: ${widthPct}%"></div>` : ''}
                     </div>
-                    <span data-design-text-token="mono-sm" class="text-right font-mono text-mono-sm text-on-surface tabular-nums min-w-[78px]">
+                    <span data-design-text-token="mono-sm" class="text-right font-mono text-mono-sm text-on-surface tabular-nums min-w-[82px]">
                       ${val !== null ? `${val.toFixed(2)}%` : 'Not Available'}
                     </span>
                   </div>
@@ -1214,7 +1330,12 @@
           const ter = numOrNull(f.expense_ratio_pct);
           const widthPct = ter !== null ? Math.max(8, Math.round((ter / maxTer) * 100)) : 0;
           return `
-            <div class="flex flex-col gap-gutter-xs">
+            <div tabindex="0"
+              class="fc-chart-bar-row flex flex-col gap-gutter-xs rounded p-1.5 hover:bg-surface-container-high/50 focus:outline-none focus:ring-1 focus:ring-secondary transition-colors"
+              data-tt-fund="${escapeHtml(f.scheme_name)}"
+              data-tt-metric="Expense Ratio (Direct Plan)"
+              data-tt-value="${ter !== null ? `${ter.toFixed(2)}%` : 'Not Available'}"
+              data-tt-date="${escapeHtml(f.expense_ratio_as_of_date || f.last_updated_date)}">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface break-words">${escapeHtml(f.scheme_name)}</span>
                 <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">${ter !== null ? `${ter.toFixed(2)}%` : 'Not Available'}</span>
@@ -1225,6 +1346,27 @@
             </div>
           `;
         }).join('');
+
+        document.querySelectorAll('.fc-chart-bar-row').forEach((row) => {
+          const showTip = (clientX, clientY) => {
+            chartTooltipEl.innerHTML = `
+              <div class="font-title text-label-md text-on-surface">${escapeHtml(row.dataset.ttFund)}</div>
+              <div class="font-mono text-mono-sm text-primary mt-0.5">${escapeHtml(row.dataset.ttMetric)}: <strong>${escapeHtml(row.dataset.ttValue)}</strong></div>
+              <div class="text-[11px] text-on-surface-variant">As of ${escapeHtml(row.dataset.ttDate)}</div>
+            `;
+            chartTooltipEl.classList.remove('hidden');
+            const rect = row.getBoundingClientRect();
+            const x = Math.min(window.innerWidth - 270, (clientX || rect.left + 40) + 12);
+            const y = Math.max(12, (clientY || rect.top) - 64);
+            chartTooltipEl.style.left = `${x}px`;
+            chartTooltipEl.style.top = `${y}px`;
+          };
+          const hideTip = () => chartTooltipEl.classList.add('hidden');
+          row.addEventListener('mousemove', (e) => showTip(e.clientX, e.clientY));
+          row.addEventListener('focus', () => showTip(0, 0));
+          row.addEventListener('mouseleave', hideTip);
+          row.addEventListener('blur', hideTip);
+        });
       }
 
       function renderHoldings(selected) {
@@ -1276,10 +1418,20 @@
                     `}
                   </tbody>
                 </table>
+                <div class="pt-2 mt-2 border-t border-outline-variant/60 flex items-center justify-between gap-2 text-[11px] text-on-surface-variant">
+                  <span>Portfolio As of: ${escapeHtml(f.portfolio_as_of_date || f.last_updated_date)}</span>
+                  <a href="${escapeHtml(f.source_url)}" target="_blank" rel="noopener noreferrer" class="text-secondary hover:underline">Source: Groww</a>
+                </div>
               </div>
             </article>
           `;
         }).join('');
+
+        const toggleAllText = document.getElementById('toggle-all-holdings-text');
+        if (toggleAllText) {
+          const allOpen = selected.length > 0 && selected.every((f) => !!state.expandedHoldings[f.fund_id]);
+          toggleAllText.textContent = allOpen ? 'Collapse All' : 'Expand All';
+        }
 
         holdingsGridEl.querySelectorAll('.holdings-toggle-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1312,7 +1464,8 @@
 
         const formatInline = (str) => escapeHtml(str)
           .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-on-surface font-semibold">$1</strong>')
-          .replace(/(https:\/\/groww\.in\/[^\s)<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-secondary underline underline-offset-2">$1</a>');
+          .replace(/(https:\/\/groww\.in\/[^\s)<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-secondary underline underline-offset-2">$1</a>')
+          .replace(/\b(Not Available)\b/g, '<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-label-sm">$1</span>');
 
         const htmlParts = [];
         let tableBuffer = [];
@@ -1392,6 +1545,10 @@
         compareAskBtn.setAttribute('aria-busy', String(isLoading));
         compareSelectedBtn.setAttribute('aria-busy', String(isLoading));
         compareAskText.textContent = isLoading ? 'Analyzing...' : 'Compare / Ask';
+        if (aiLoadingSkeletonEl) {
+          aiLoadingSkeletonEl.classList.toggle('hidden', !isLoading);
+          aiAnswerEl.classList.toggle('hidden', isLoading);
+        }
       }
 
       async function runCompare(queryText, explicitSelectedIds, scrollToAnswer = false) {
@@ -1401,6 +1558,9 @@
           renderHoldings(getSelectedFunds());
         }
 
+        if (state.compareAbort) state.compareAbort.abort();
+        state.compareAbort = new AbortController();
+
         aiQuestionEl.textContent = `"${query}"`;
         setCompareLoading(true);
         hideNoResults();
@@ -1409,6 +1569,7 @@
           const resp = await fetch(apiUrl('/api/compare'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: state.compareAbort.signal,
             body: JSON.stringify({
               query,
               selected_fund_ids: explicitSelectedIds,
@@ -1419,13 +1580,18 @@
           const blockedStatuses = ['blocked_guardrail', 'unloaded_fund', 'invalid_count', 'no_match'];
           if (blockedStatuses.includes(data.status)) {
             aiStatusPillEl.textContent = 'Guardrail Notice';
+            aiStatusPillEl.className = 'font-label text-label-md text-on-warning-container px-gutter-sm py-gutter-xs rounded-full bg-warning-container border border-warning/40';
             aiAnswerEl.innerHTML = formatSafeSummaryHtml(data.summary);
             renderSourcesBar(data.sources || []);
             showNoResults('Guardrail / Validation Notice', data.summary);
           } else {
-            aiStatusPillEl.textContent = data.model_used
-              ? `Verified Facts Only • ${data.model_used}`
-              : 'Verified Facts Only';
+            const isLive = data.is_live_ai === true;
+            aiStatusPillEl.textContent = isLive
+              ? `Live AI • ${data.model_used}`
+              : 'Dataset Fallback (Live AI Unavailable)';
+            aiStatusPillEl.className = isLive
+              ? 'font-label text-label-md text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full bg-secondary-container border border-secondary/40'
+              : 'font-label text-label-md text-on-warning-container px-gutter-sm py-gutter-xs rounded-full bg-warning-container border border-warning/40';
             aiAnswerEl.innerHTML = formatSafeSummaryHtml(data.summary);
             renderSourcesBar(data.sources || []);
 
@@ -1442,6 +1608,7 @@
             document.getElementById('ai-answer-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         } catch (err) {
+          if (err && err.name === 'AbortError') return;
           aiStatusPillEl.textContent = 'Connection Error';
           aiAnswerEl.innerHTML = `<p class="text-error">Could not reach the FundCompare backend at ${escapeHtml(API_BASE || window.location.origin)}. Please ensure the Flask server is running.</p>`;
           showNoResults('Backend Unreachable', String(err));
@@ -1453,10 +1620,13 @@
       function applySchedulerStatus(sched) {
         if (!sched) return;
         const cadenceEl = document.getElementById('sched-cadence');
+        const nextRefreshEl = document.getElementById('sched-next-refresh');
         const healthEl = document.getElementById('sched-health');
+        const freshnessEl = document.getElementById('sched-data-freshness');
         const tsEl = document.getElementById('last-success-ts');
         const logEl = document.getElementById('sched-recent-log');
         const logIconEl = document.getElementById('sched-log-icon');
+        const historyEl = document.getElementById('sched-history-list');
 
         const dateDisplay = state.lastUpdatedDate || (sched.last_successful_refresh_display || '').slice(0, 10) || 'N/A';
         document.querySelectorAll('.fc-last-refresh-label').forEach((el) => {
@@ -1477,10 +1647,20 @@
         });
 
         cadenceEl.textContent = (sched.schedule_cadence || 'Weekly').replace(/\s*\(GitHub Actions\)/i, '');
+        if (nextRefreshEl) nextRefreshEl.textContent = sched.next_scheduled_refresh || 'Weekly Sunday 13:06 IST';
         healthEl.textContent = `${sched.status || 'Healthy'} (${sched.loaded_funds_count ?? 4}/${sched.expected_funds_count ?? 5} Loaded)`;
+        healthEl.className = `font-mono text-mono-md ${healthy ? 'text-success' : 'text-warning'} tabular-nums`;
+        if (freshnessEl) freshnessEl.textContent = healthy ? `Verified (${dateDisplay})` : `Check Notice (${dateDisplay})`;
         tsEl.textContent = sched.last_successful_refresh_display || dateDisplay;
         logEl.textContent = sched.message || `${sched.failed_urls ?? 0} failed URLs`;
         logIconEl.className = `material-symbols-outlined text-title-lg ${healthy ? 'text-primary' : 'text-warning'}`;
+
+        const hist = Array.isArray(sched.refresh_history) ? sched.refresh_history.slice(-3).reverse() : [];
+        if (historyEl && hist.length) {
+          historyEl.classList.remove('hidden');
+          historyEl.innerHTML = `<span class="text-on-surface font-semibold mr-2">Recent Runs:</span>` +
+            hist.map((h) => `<span class="inline-block mr-3">[${escapeHtml((h.timestamp || '').slice(0, 16))}] ${escapeHtml(h.status)}: ${escapeHtml(h.message)}</span>`).join('');
+        }
       }
 
       async function loadInitialData() {
@@ -1684,9 +1864,13 @@
           });
           const data = await resp.json();
           const answerText = data.answer || 'No response generated.';
-          if (data.model_used) {
-            agentModelPillEl.textContent = `Tool-Calling Agent • ${data.model_used}`;
-          }
+          const isAgentLive = data.is_live_ai === true;
+          agentModelPillEl.textContent = isAgentLive
+            ? `Live AI Agent • ${data.model_used}`
+            : 'Dataset Fallback Agent (AI Unavailable)';
+          agentModelPillEl.className = isAgentLive
+            ? 'font-label text-label-md text-on-primary-container px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-primary/40'
+            : 'font-label text-label-md text-on-warning-container px-gutter-sm py-gutter-xs rounded-full bg-warning-container border border-warning/40';
           appendAgentBubble('assistant', formatSafeSummaryHtml(answerText), data.steps_taken || [], data.sources || []);
           state.agentHistory.push({ role: 'user', content: q });
           state.agentHistory.push({ role: 'assistant', content: answerText });
@@ -1772,7 +1956,7 @@
           state.lastUpdatedDate = fundsData.last_updated_date || state.lastUpdatedDate;
           applySchedulerStatus(sched);
           renderAll();
-          showHint(sched.message || 'Live Groww refresh completed.', false);
+          showHint(sched.message || 'Refresh status updated.', sched.status !== 'Healthy');
         } catch (err) {
           showHint(`Refresh failed: ${String(err)}`);
         } finally {
@@ -1785,6 +1969,59 @@
       document.querySelectorAll('.fc-manual-refresh-btn').forEach((btn) => {
         btn.addEventListener('click', handleManualRefresh);
       });
+
+      const toggleAllHoldingsBtn = document.getElementById('toggle-all-holdings-btn');
+      if (toggleAllHoldingsBtn) {
+        toggleAllHoldingsBtn.addEventListener('click', () => {
+          const selected = getSelectedFunds();
+          const allOpen = selected.length > 0 && selected.every((f) => !!state.expandedHoldings[f.fund_id]);
+          selected.forEach((f) => { state.expandedHoldings[f.fund_id] = !allOpen; });
+          renderHoldings(selected);
+        });
+      }
+
+      const agentClearBtn = document.getElementById('agent-clear-btn');
+      if (agentClearBtn) {
+        agentClearBtn.addEventListener('click', () => {
+          state.agentHistory = [];
+          agentMessagesEl.innerHTML = `
+            <div class="rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+              <span class="font-label text-label-sm text-primary block mb-gutter-xs">FundCompare AI Agent</span>
+              <p class="font-body text-body-md text-on-surface">
+                Chat cleared. Ask any question about the loaded Groww funds — we are suggesting matching funds from verified data, not advising you to buy them.
+              </p>
+            </div>
+          `;
+        });
+      }
+
+      const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+      const quickNavEl = document.getElementById('quick-nav');
+      if (mobileNavToggle && quickNavEl) {
+        mobileNavToggle.addEventListener('click', () => {
+          const open = quickNavEl.classList.toggle('hidden');
+          quickNavEl.classList.toggle('flex', !open);
+          mobileNavToggle.setAttribute('aria-expanded', String(!open));
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const navPills = document.querySelectorAll('.nav-pill');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navPills.forEach((p) => {
+              p.classList.toggle('nav-pill-active', p.dataset.navTarget === id);
+            });
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 });
+
+        ['hero-heading', 'fund-selector-heading', 'comparison-section', 'ai-answer-section', 'scheduler-heading'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
 
       loadInitialData();
     })();

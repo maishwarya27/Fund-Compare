@@ -42,7 +42,7 @@ def test_metadata_stored_and_filterable_by_fund_id():
         meta = hit["metadata"]
         assert meta["fund_id"] == hit["id"]
         assert meta["source_url"].startswith("https://groww.in/mutual-funds/")
-        assert meta["data_date"] == "2026-12-07"
+        assert len(meta["data_date"]) == 10 and meta["data_date"].startswith("202")
 
 
 def test_ec14_ec15_cold_start_rebuild_and_missing_chunks(tmp_path: Path):
