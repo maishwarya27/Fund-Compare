@@ -2,18 +2,94 @@
   "status": "Healthy",
   "schedule_cadence": "Weekly",
   "cron": "30 7 * * 0",
-  "last_successful_refresh": "2026-12-10T19:06:28+05:30",
-  "last_successful_refresh_display": "2026-12-10 19:06 IST",
-  "last_attempted_refresh": "2026-12-10T19:06:28+05:30",
-  "last_attempted_refresh_display": "2026-12-10 19:06 IST",
-  "next_scheduled_refresh": "2026-12-13 13:06 IST",
-  "loaded_funds_count": 4,
+  "last_successful_refresh": "2026-12-20T15:13:26+05:30",
+  "last_successful_refresh_display": "2026-12-20 15:13 IST",
+  "last_attempted_refresh": "2026-12-20T15:13:26+05:30",
+  "last_attempted_refresh_display": "2026-12-20 15:13 IST",
+  "next_scheduled_refresh": "2026-12-27 13:06 IST",
+  "loaded_funds_count": 5,
   "expected_funds_count": 5,
-  "updated_fund_records": 0,
+  "updated_fund_records": 5,
   "failed_urls": [],
-  "data_changes": [],
-  "reembedded": false,
-  "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed).",
+  "data_changes": [
+    {
+      "fund_id": "hdfc-defence-fund-direct-growth",
+      "type": "updated",
+      "changed_fields": [
+        "nav_inr",
+        "nav_date",
+        "expense_ratio_pct",
+        "expense_ratio_as_of_date",
+        "return_1m_pct",
+        "return_3m_pct",
+        "return_6m_pct",
+        "return_1y_pct",
+        "return_3y_pct",
+        "return_since_inception_pct",
+        "returns_as_of_date"
+      ]
+    },
+    {
+      "fund_id": "hdfc-equity-fund-direct-growth",
+      "type": "updated",
+      "changed_fields": [
+        "nav_inr",
+        "nav_date",
+        "expense_ratio_pct",
+        "expense_ratio_as_of_date",
+        "return_1m_pct",
+        "return_3m_pct",
+        "return_6m_pct",
+        "return_1y_pct",
+        "return_3y_pct",
+        "return_5y_pct",
+        "return_since_inception_pct",
+        "returns_as_of_date"
+      ]
+    },
+    {
+      "fund_id": "hdfc-mid-cap-fund-direct-growth",
+      "type": "updated",
+      "changed_fields": [
+        "nav_inr",
+        "nav_date",
+        "expense_ratio_as_of_date",
+        "return_1m_pct",
+        "return_3m_pct",
+        "return_6m_pct",
+        "return_1y_pct",
+        "return_3y_pct",
+        "return_5y_pct",
+        "returns_as_of_date"
+      ]
+    },
+    {
+      "fund_id": "hdfc-short-term-fund-direct-plan-growth",
+      "type": "updated",
+      "changed_fields": [
+        "nav_inr",
+        "nav_date",
+        "expense_ratio_as_of_date",
+        "return_1m_pct",
+        "return_3m_pct",
+        "return_6m_pct",
+        "return_1y_pct",
+        "return_3y_pct",
+        "return_5y_pct",
+        "return_since_inception_pct",
+        "returns_as_of_date"
+      ]
+    },
+    {
+      "fund_id": "nippon-india-small-cap-fund-direct-growth",
+      "type": "added",
+      "changed_fields": [
+        "all"
+      ]
+    }
+  ],
+  "reembedded": true,
+  "message": "Refreshed 5 funds; updated 5 changed record(s) and ChromaDB.",
   "slots": [
     {
       "slot": 1,
@@ -22,8 +98,8 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth",
       "status": "200 OK \u00b7 Loaded",
       "is_loaded": true,
-      "nav_date": "2026-12-09",
-      "expense_ratio_as_of_date": "2026-12-08",
+      "nav_date": "2026-12-18",
+      "expense_ratio_as_of_date": "2026-12-17",
       "portfolio_as_of_date": "2026-11-30",
       "notes": "Min Lump Sum: Not Available \u00b7 5Y Return: Not Available"
     },
@@ -34,8 +110,8 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
       "status": "200 OK \u00b7 Loaded",
       "is_loaded": true,
-      "nav_date": "2026-12-09",
-      "expense_ratio_as_of_date": "2026-12-08",
+      "nav_date": "2026-12-18",
+      "expense_ratio_as_of_date": "2026-12-17",
       "portfolio_as_of_date": "2026-11-30",
       "notes": "All fields present (aka HDFC Equity Fund)"
     },
@@ -46,8 +122,8 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
       "status": "200 OK \u00b7 Loaded",
       "is_loaded": true,
-      "nav_date": "2026-12-09",
-      "expense_ratio_as_of_date": "2026-12-08",
+      "nav_date": "2026-12-18",
+      "expense_ratio_as_of_date": "2026-12-16",
       "portfolio_as_of_date": "2026-11-30",
       "notes": "All fields present"
     },
@@ -58,41 +134,25 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth",
       "status": "200 OK \u00b7 Loaded",
       "is_loaded": true,
-      "nav_date": "2026-12-09",
-      "expense_ratio_as_of_date": "2026-12-08",
+      "nav_date": "2026-12-18",
+      "expense_ratio_as_of_date": "2026-12-17",
       "portfolio_as_of_date": "2026-11-30",
       "notes": "All fields present"
     },
     {
       "slot": 5,
-      "fund_id": null,
-      "scheme_name": "Mutual Fund 5 \u2014 URL Pending",
-      "source_url": null,
-      "status": "Unavailable \u2014 Duplicates Slot 4",
-      "is_loaded": false,
-      "nav_date": "Not Available",
-      "expense_ratio_as_of_date": "Not Available",
-      "portfolio_as_of_date": "Not Available",
-      "notes": "Skipped to prevent duplicate rows in CSV"
+      "fund_id": "nippon-india-small-cap-fund-direct-growth",
+      "scheme_name": "Nippon India Small Cap Fund Direct Growth",
+      "source_url": "https://groww.in/mutual-funds/nippon-india-small-cap-fund-direct-growth",
+      "status": "200 OK \u00b7 Loaded",
+      "is_loaded": true,
+      "nav_date": "2026-12-18",
+      "expense_ratio_as_of_date": "2026-12-18",
+      "portfolio_as_of_date": "2026-11-30",
+      "notes": "Min Lump Sum: Not Available"
     }
   ],
   "refresh_history": [
-    {
-      "timestamp": "2026-12-08T15:34:48+05:30",
-      "status": "Healthy",
-      "updated_fund_records": 0,
-      "failed_urls_count": 0,
-      "reembedded": false,
-      "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
-    },
-    {
-      "timestamp": "2026-12-08T20:13:27+05:30",
-      "status": "Healthy",
-      "updated_fund_records": 1,
-      "failed_urls_count": 0,
-      "reembedded": true,
-      "message": "Refreshed 4 funds; updated 1 changed record(s) and ChromaDB."
-    },
     {
       "timestamp": "2026-12-08T20:17:29+05:30",
       "status": "Degraded (Preserved Last Valid Data)",
@@ -156,6 +216,22 @@
       "failed_urls_count": 0,
       "reembedded": false,
       "message": "Checked 4 unique Groww URLs: no data changes detected (skipped re-embedding; 0 failed)."
+    },
+    {
+      "timestamp": "2026-12-20T15:12:24+05:30",
+      "status": "Degraded (Preserved Last Valid Data)",
+      "updated_fund_records": 0,
+      "failed_urls_count": 1,
+      "reembedded": false,
+      "message": "Refresh failed for 1 URL(s); preserved last valid dataset from 2026-12-10 19:06 IST."
+    },
+    {
+      "timestamp": "2026-12-20T15:13:26+05:30",
+      "status": "Healthy",
+      "updated_fund_records": 5,
+      "failed_urls_count": 0,
+      "reembedded": true,
+      "message": "Refreshed 5 funds; updated 5 changed record(s) and ChromaDB."
     }
   ]
 }

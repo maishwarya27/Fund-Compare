@@ -169,9 +169,12 @@
     }
 
     .nav-pill-active {
-      border-color: #10B981 !important;
-      background-color: rgba(16, 185, 129, 0.15) !important;
-      color: #6FFBBE !important;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.20) 0%, rgba(16, 185, 129, 0.04) 100%) !important;
+      color: #10B981 !important;
+    }
+
+    .nav-pill-active .material-symbols-outlined {
+      color: #10B981 !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -204,84 +207,160 @@
   <div class="fc-bg-theme" aria-hidden="true"></div>
   <div class="min-h-screen flex flex-col relative z-10">
 
-    <!-- Top Navigation & Data Freshness Status Bar -->
-    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface/90 backdrop-blur-md">
-      <div
-        class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-        <!-- Brand Logo & Name -->
-        <div class="flex items-center gap-gutter-sm">
-          <div
-            class="w-9 h-9 rounded bg-primary-container border border-primary/40 flex items-center justify-center shrink-0"
-            aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="3" y="12" width="4" height="9" rx="1" fill="#10B981"></rect>
-              <rect x="10" y="7" width="4" height="14" rx="1" fill="#06B6D4"></rect>
-              <rect x="17" y="3" width="4" height="18" rx="1" fill="#6FFBBE"></rect>
-            </svg>
+    <!-- Sidebar Backdrop (Hidden by Default) -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-xs transition-opacity" aria-hidden="true"></div>
+
+    <!-- Collapsible Left Dashboard Sidebar (Hidden by Default; Opens on Menu Click) -->
+    <aside id="dashboard-sidebar" aria-label="Dashboard Sidebar" aria-hidden="true"
+      class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full transition-transform duration-200 ease-out flex flex-col border-r border-outline-variant/60 bg-[#080C16]/95 backdrop-blur-md px-4 py-5 justify-between shadow-2xl">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Logo & Close Button -->
+        <div class="flex items-center justify-between gap-2 px-2 pb-4 border-b border-outline-variant/50">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="2.5" y1="20.5" x2="21.5" y2="20.5" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"></line>
+                <rect x="3.5" y="15" width="3" height="4.5" rx="0.5" fill="#10B981"></rect>
+                <rect x="8.2" y="12.2" width="3" height="7.3" rx="0.5" fill="#10B981"></rect>
+                <rect x="12.9" y="13" width="3" height="6.5" rx="0.5" fill="#10B981"></rect>
+                <rect x="17.6" y="8.5" width="3" height="11" rx="0.5" fill="#10B981"></rect>
+                <path d="M3 11.5L9.5 6.8L13.5 9.6L20.5 3.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M16.5 3.5H20.8V7.8" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div>
+              <span data-design-text-token="title-lg"
+                class="font-headline text-title-lg font-bold text-on-surface tracking-tight block leading-none">FundCompare</span>
+              <span class="font-body text-[11px] text-on-surface-variant block mt-1">Research • Compare • Understand</span>
+            </div>
           </div>
-          <div>
-            <span data-design-text-token="title-lg"
-              class="font-headline text-title-lg text-on-surface tracking-tight block leading-none">FundCompare</span>
-            <span data-design-text-token="label-md"
-              class="font-label text-label-md text-primary block mt-gutter-xs">Compare Smart. Understand Better.</span>
-          </div>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation menu"
+            class="p-1 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
         </div>
 
-        <!-- Mobile Menu Toggle -->
-        <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="quick-nav"
-          class="md:hidden inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-primary">
-          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">menu</span>
-          <span>Menu</span>
-        </button>
-
-        <!-- Top Section Navigation Buttons -->
-        <nav id="quick-nav" aria-label="Quick section navigation"
-          class="hidden md:flex flex-wrap items-center gap-gutter-sm w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-outline-variant/60">
+        <!-- Sidebar Navigation -->
+        <div class="flex flex-col gap-1">
           <a href="#hero-heading" data-nav-target="hero-heading"
-            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">search</span>
-            <span>Query</span>
+            class="nav-pill nav-pill-active flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all font-label text-body-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">home</span>
+            <span>Dashboard</span>
           </a>
           <a href="#fund-selector-heading" data-nav-target="fund-selector-heading"
-            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">view_module</span>
-            <span>Fund Selector</span>
+            class="nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all font-label text-body-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            <span>Fund Discovery</span>
           </a>
           <a href="#comparison-section" data-nav-target="comparison-section"
-            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-            <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">compare_arrows</span>
-            <span>Comparison &amp; Charts</span>
+            class="nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all font-label text-body-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compare_arrows</span>
+            <span>Compare Funds</span>
+          </a>
+          <a href="#returns-chart-body" data-nav-target="comparison-section"
+            class="nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all font-label text-body-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span>Advanced Analytics</span>
+          </a>
+          <a href="#holdings-grid" data-nav-target="comparison-section"
+            class="nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all font-label text-body-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_list</span>
+            <span>Portfolio Intelligence</span>
           </a>
           <a href="#ai-answer-section" data-nav-target="ai-answer-section"
-            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-            <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">smart_toy</span>
-            <span>Grounded AI &amp; Agent</span>
+            class="nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all font-label text-body-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            <span>AI Research Assistant</span>
           </a>
           <a href="#scheduler-heading" data-nav-target="scheduler-heading"
-            class="nav-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schedule</span>
-            <span>Scheduler</span>
+            class="nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all font-label text-body-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span>Research Reports</span>
           </a>
-        </nav>
-      </div>
-    </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+          <div class="border-t border-outline-variant/50 my-2.5"></div>
 
-      <!-- Hero Intro & Section 1: Search & Natural Language Query Box -->
-      <section aria-labelledby="hero-heading"
-        class="fc-enter rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
-        <div class="flex flex-col gap-gutter-sm max-w-3xl">
-          <h1 id="hero-heading" data-design-text-token="display-lg"
-            class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
-            Compare Smart. Understand Better.
-          </h1>
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
-            Compare 2 or 3 mutual funds side by side using verified Groww financial data. Educational decision-support
-            only — no investment advice.
-          </p>
+          <a href="#add-link-form" data-nav-target="fund-selector-heading"
+            class="nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all font-label text-body-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span>Data Settings</span>
+          </a>
         </div>
+      </div>
+
+      <!-- Bottom Assistant Promo Card -->
+      <div class="rounded-lg bg-surface-container/70 border border-outline-variant/60 p-3.5 relative overflow-hidden">
+        <span class="material-symbols-outlined text-warning text-[22px] absolute top-3 right-3" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+        <p class="font-label text-label-md font-semibold text-on-surface pr-6 leading-snug">
+          Your Financial Research Assistant
+        </p>
+        <p class="font-body text-[11px] text-on-surface-variant mt-1 leading-relaxed">
+          Smarter insights.<br>Factual Groww decisions.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Dashboard Bar -->
+      <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface/90 backdrop-blur-md">
+        <div
+          class="max-w-[1440px] mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <!-- Left: Brand + Workspace Title -->
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-md bg-primary-container/60 border border-primary/40 flex items-center justify-center shrink-0"
+              aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="2.5" y1="20.5" x2="21.5" y2="20.5" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"></line>
+                <rect x="3.5" y="15" width="3" height="4.5" rx="0.5" fill="#10B981"></rect>
+                <rect x="8.2" y="12.2" width="3" height="7.3" rx="0.5" fill="#10B981"></rect>
+                <rect x="12.9" y="13" width="3" height="6.5" rx="0.5" fill="#10B981"></rect>
+                <rect x="17.6" y="8.5" width="3" height="11" rx="0.5" fill="#10B981"></rect>
+                <path d="M3 11.5L9.5 6.8L13.5 9.6L20.5 3.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M16.5 3.5H20.8V7.8" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-on-surface block leading-tight">FundCompare</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Source-backed Groww analytics • RAG &amp; Voice Agent</span>
+            </div>
+          </div>
+
+          <!-- Right: Live Status & Menu Button -->
+          <nav id="quick-nav" aria-label="Quick section navigation"
+            class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container/70 border border-primary/40 font-mono text-mono-sm text-on-success-container">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+              <span>Groww Live Dataset</span>
+            </span>
+            <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar"
+              aria-label="Open navigation menu" title="Navigation Menu"
+              class="inline-flex items-center justify-center p-2 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary transition-colors">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">menu</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 md:px-6 py-5 flex flex-col gap-6">
+
+        <!-- Section 1: Dashboard Command & Query Console -->
+        <section aria-labelledby="hero-heading"
+          class="fc-enter rounded-md bg-surface-container/85 backdrop-blur-md border border-outline-variant p-4 md:p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h1 id="hero-heading" data-design-text-token="headline-lg"
+                class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+                Comparison Query Console
+              </h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Compare 2 or 3 Groww mutual funds side by side or ask a grounded question. Educational decision-support only.
+              </p>
+            </div>
+          </div>
 
         <!-- Section 1: Search & NL Query Input -->
         <form id="nl-query-form" class="flex flex-col gap-gutter-md">
@@ -499,7 +578,8 @@
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div>
               <h3 data-design-text-token="headline-lg"
-                class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">Top 5
+                class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">Top
+                5
                 Holdings per Selected Fund</h3>
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Expand each
                 fund card to inspect Company, Sector, Corpus %, Source, and Portfolio As-Of Date</span>
@@ -515,259 +595,271 @@
         </div>
       </section>
 
-      <!-- Section 4: Example Question & Grounded AI Answer Card -->
-      <section id="ai-answer-section" aria-labelledby="ai-answer-heading" class="flex flex-col gap-gutter-md">
+      <!-- Section 4: 2-Column AI & Voice Assistant Workspace -->
+      <section id="ai-answer-section" aria-labelledby="ai-answer-heading" class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-stretch">
         <article data-component-id="card-ai-summary" data-component-type="card" data-component-variant="elevated"
-          class="bg-surface-container/80 backdrop-blur-md border border-secondary/40 rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          class="min-w-0 h-full bg-surface-container/80 backdrop-blur-md border border-secondary/40 rounded-md p-4 flex flex-col gap-3">
           <header
-            class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
-            <div class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-secondary text-headline-md"
+            class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary text-title-lg"
                 aria-hidden="true">psychology</span>
               <div>
                 <h2 id="ai-answer-heading" data-design-text-token="headline-lg"
-                  class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+                  class="font-headline text-title-lg font-bold tracking-tight text-on-surface">
                   Grounded AI Answer</h2>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Neutral,
+                <p data-design-text-token="body-sm" class="font-body text-[12px] text-on-surface-variant">Neutral,
                   factual summary — zero investment recommendations</p>
               </div>
             </div>
             <span id="ai-status-pill" data-design-text-token="label-md"
-              class="font-label text-label-md text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full bg-secondary-container border border-secondary/40">
+              class="font-label text-label-sm text-on-secondary-container px-2.5 py-0.5 rounded-full bg-secondary-container border border-secondary/40">
               Verified Facts Only
             </span>
           </header>
 
-          <div class="flex flex-col gap-gutter-sm">
-            <div class="rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+          <div class="flex flex-col gap-2.5 flex-1">
+            <div class="rounded bg-surface-container-low border border-outline-variant px-3 py-2">
               <span data-design-text-token="label-md"
-                class="font-label text-label-md text-secondary block mb-gutter-xs">Comparison Question</span>
+                class="font-label text-label-sm text-secondary block mb-0.5">Comparison Question</span>
               <p id="ai-question-text" data-design-text-token="title-md"
-                class="font-title text-title-md text-on-surface break-words">
+                class="font-title text-body-md font-medium text-on-surface break-words">
                 Select funds or enter a question above to generate a grounded comparison.
               </p>
             </div>
 
-            <div class="rounded bg-surface-container-low/60 border border-outline-variant px-gutter-md py-gutter-md">
+            <div class="flex-1 rounded bg-surface-container-low/60 border border-outline-variant px-3 py-2.5 max-h-[220px] overflow-y-auto">
               <span data-design-text-token="label-md"
-                class="font-label text-label-md text-primary block mb-gutter-xs">Grounded Summary</span>
+                class="font-label text-label-sm text-primary block mb-1">Grounded Summary</span>
               <div id="ai-loading-skeleton" class="hidden space-y-2 py-1" aria-hidden="true">
-                <div class="h-4 w-3/4 rounded bg-surface-container-high animate-pulse"></div>
-                <div class="h-4 w-full rounded bg-surface-container-high animate-pulse"></div>
-                <div class="h-4 w-5/6 rounded bg-surface-container-high animate-pulse"></div>
+                <div class="h-3.5 w-3/4 rounded bg-surface-container-high animate-pulse"></div>
+                <div class="h-3.5 w-full rounded bg-surface-container-high animate-pulse"></div>
+                <div class="h-3.5 w-5/6 rounded bg-surface-container-high animate-pulse"></div>
               </div>
               <div id="ai-answer-text" data-design-text-token="body-lg"
-                class="font-body text-body-lg text-on-surface text-pretty break-words space-y-2">
+                class="font-body text-body-sm text-on-surface text-pretty break-words space-y-1.5">
                 Loading verified Groww fund comparison...
               </div>
             </div>
 
-            <div id="ai-sources-bar" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs"></div>
-
-            <div
-              class="rounded bg-warning-container/25 border border-warning/40 px-gutter-md py-gutter-sm flex items-start gap-gutter-xs">
-              <span class="material-symbols-outlined text-warning text-body-md shrink-0 mt-0.5"
-                aria-hidden="true">info</span>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
-                <strong class="text-on-warning-container">Important Disclaimer:</strong> We are suggesting the fund
-                based strictly on loaded Groww metrics matching your question, but we are not advising you to buy them.
-                Not investment advice.
-              </p>
-            </div>
+            <div id="ai-sources-bar" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
           </div>
         </article>
 
         <!-- Agentic AI Interactive Q&A Assistant -->
         <article id="agentic-ai-section" data-component-id="card-agentic-ai" data-component-type="card"
           data-component-variant="elevated"
-          class="bg-surface-container/80 backdrop-blur-md border border-primary/40 rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          class="min-w-0 h-full bg-surface-container/80 backdrop-blur-md border border-primary/40 rounded-md p-4 flex flex-col gap-3">
           <header
-            class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
-            <div class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">smart_toy</span>
+            class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">smart_toy</span>
               <div>
                 <h2 id="agentic-ai-heading" data-design-text-token="headline-lg"
-                  class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+                  class="font-headline text-title-lg font-bold tracking-tight text-on-surface">
                   FundCompare Agentic AI Assistant</h2>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Multi-step
-                  tool-calling Q&amp;A across all 4 loaded Groww schemes — ask about metrics, holdings, risk, or
-                  matching fund suggestions</p>
+                <p data-design-text-token="body-sm" class="font-body text-[12px] text-on-surface-variant">Tool-calling
+                  Q&amp;A across loaded Groww schemes — metrics, holdings, risk &amp; voice</p>
               </div>
             </div>
-            <div class="flex items-center gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-1.5">
               <span id="agent-model-pill" data-design-text-token="label-md"
-                class="font-label text-label-md text-on-primary-container px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-primary/40">
+                class="font-label text-label-sm text-on-primary-container px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/40">
                 Tool-Calling Agent Ready
               </span>
+              <button id="agent-voice-tts-toggle" type="button" aria-pressed="true"
+                title="Toggle automatic voice playback for agent answers"
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-container border border-primary/40 text-label-sm text-on-primary-container hover:border-primary transition-colors">
+                <span id="agent-voice-tts-icon" class="material-symbols-outlined text-body-sm" aria-hidden="true">volume_up</span>
+                <span id="agent-voice-tts-label">Voice Reply: On</span>
+              </button>
+              <button id="agent-voice-stop-btn" type="button"
+                class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded bg-warning-container border border-warning/40 text-label-sm text-on-warning-container hover:border-warning transition-colors">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">stop_circle</span>
+                <span>Stop Audio</span>
+              </button>
               <button id="agent-clear-btn" type="button"
-                class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-label-sm text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors">
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-label-sm text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors">
                 <span class="material-symbols-outlined text-body-sm" aria-hidden="true">delete_sweep</span>
                 <span>Clear Chat</span>
               </button>
             </div>
           </header>
 
-          <div id="agent-messages" class="flex flex-col gap-gutter-sm max-h-[380px] overflow-y-auto pr-1">
-            <div class="rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
-              <span class="font-label text-label-sm text-primary block mb-gutter-xs">FundCompare AI Agent</span>
-              <p class="font-body text-body-md text-on-surface">
-                Ask me anything about the loaded Groww funds — for example: single-fund NAV &amp; holdings, lowest
-                expense ratio fund suggestions, Moderate risk options, or follow-up metric questions. We are suggesting
-                matching funds from verified data, not advising you to buy them.
+          <div id="agent-messages" class="flex-1 flex flex-col gap-2 min-h-[130px] max-h-[220px] overflow-y-auto pr-1">
+            <div class="rounded bg-surface-container-low border border-outline-variant px-3 py-2">
+              <span class="font-label text-label-sm text-primary block mb-0.5">FundCompare AI Agent</span>
+              <p class="font-body text-body-sm text-on-surface">
+                Ask me anything about the loaded Groww funds — NAV, holdings, lowest expense ratio, or Moderate risk options. We suggest matching funds, not advise buying them.
               </p>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Agentic AI example questions">
-            <span class="font-label text-label-md text-on-surface-variant mr-1">Ask the Agent:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Agentic AI example questions">
+            <span class="font-label text-label-sm text-on-surface-variant mr-0.5">Ask:</span>
             <button type="button"
-              class="agent-pill px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
+              class="agent-pill px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
               data-question="Suggest a loaded fund with the lowest expense ratio">
-              Suggest lowest expense ratio fund
+              Lowest expense ratio
             </button>
             <button type="button"
-              class="agent-pill px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
+              class="agent-pill px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
               data-question="Which loaded fund carries Moderate risk and what are its returns?">
-              Moderate risk fund &amp; returns
+              Moderate risk &amp; returns
             </button>
             <button type="button"
-              class="agent-pill px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
+              class="agent-pill px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
               data-question="What are HDFC Defence Fund top holdings, fund manager, and 5-year return?">
-              HDFC Defence holdings &amp; 5Y return
+              Defence holdings &amp; 5Y
             </button>
             <button type="button"
-              class="agent-pill px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
+              class="agent-pill px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors"
               data-question="Why is Mutual Fund 5 unavailable right now?">
               Slot 5 status
             </button>
           </div>
 
-          <form id="agent-query-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <form id="agent-query-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <label class="flex-1 flex flex-col">
               <span class="sr-only">Ask FundCompare AI Agent a question</span>
               <input id="agent-query-input" type="text"
-                placeholder="Ask any mutual fund question (e.g., 'Suggest a low-fee equity fund' or 'What stocks does HDFC Defence hold?')..."
-                class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                placeholder="Ask or speak any mutual fund question..."
+                class="w-full rounded bg-surface-container-low border border-outline-variant px-3 py-1.5 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
             </label>
+            <button id="agent-voice-btn" type="button" aria-pressed="false"
+              title="Speak your mutual fund question"
+              class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-secondary hover:text-secondary transition-colors shrink-0">
+              <span id="agent-voice-icon" class="material-symbols-outlined text-body-lg text-secondary" aria-hidden="true">mic</span>
+              <span id="agent-voice-btn-text">Voice</span>
+            </button>
             <button id="agent-ask-btn" type="submit" aria-busy="false"
-              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors shrink-0 disabled:opacity-60">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              class="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors shrink-0 disabled:opacity-60">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
               <span id="agent-ask-text">Ask Agent AI</span>
             </button>
           </form>
+          <div id="agent-voice-status" role="status" aria-live="polite"
+            class="hidden text-[12px] font-mono text-secondary bg-surface-container-low border border-outline-variant/60 rounded px-2.5 py-1"></div>
 
-          <p class="font-body text-body-sm text-on-surface-variant border-t border-outline-variant/60 pt-gutter-sm">
-            Disclaimer: We are suggesting the fund from loaded Groww records when matching your criteria, but we are not
-            advising you to buy them. Not investment advice.
+          <p class="font-body text-[11px] text-on-surface-variant border-t border-outline-variant/60 pt-2">
+            Disclaimer: We are suggesting the fund from loaded Groww records when matching your criteria, but we are not advising you to buy them. Not investment advice.
           </p>
         </article>
       </section>
 
       <!-- Section 5: Scheduler & Data Status Strip -->
       <section aria-labelledby="scheduler-heading"
-        class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+        class="rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3">
         <div
-          class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-2.5">
           <div>
             <h2 id="scheduler-heading" data-design-text-token="headline-lg"
-              class="font-headline text-headline-md md:text-headline-lg font-bold tracking-tight text-on-surface">
+              class="font-headline text-title-lg font-bold tracking-tight text-on-surface">
               Scheduler and Data Pipeline Status</h2>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Weekly automated
+            <p data-design-text-token="body-sm" class="font-body text-[12px] text-on-surface-variant">Weekly automated
               Groww verification and on-demand refresh</p>
           </div>
-          <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-2">
             <div
-              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
-              <span class="material-symbols-outlined text-body-md text-on-surface-variant"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-body-sm text-on-surface-variant"
                 aria-hidden="true">schedule</span>
               <span data-design-text-token="mono-sm" id="sched-last-refresh-label"
-                class="fc-last-refresh-label font-mono text-mono-sm text-on-surface tabular-nums">Last Refresh:
+                class="fc-last-refresh-label font-mono text-[11px] text-on-surface tabular-nums">Last Refresh:
                 Loading...</span>
             </div>
 
             <span id="sched-freshness-badge" role="status"
-              class="fc-freshness-badge inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-primary/40">
-              <span class="fc-freshness-icon material-symbols-outlined text-body-md" aria-hidden="true"
+              class="fc-freshness-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-primary/40">
+              <span class="fc-freshness-icon material-symbols-outlined text-body-sm" aria-hidden="true"
                 style="font-variation-settings: 'FILL' 1;">verified</span>
-              <span data-design-text-token="label-md" class="fc-freshness-text font-label text-label-md">Data Freshness:
+              <span data-design-text-token="label-md" class="fc-freshness-text font-label text-label-sm">Data Freshness:
                 Checking...</span>
             </span>
 
             <button id="sched-manual-refresh-btn" type="button" aria-busy="false"
-              class="fc-manual-refresh-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60">
-              <span class="fc-manual-refresh-icon material-symbols-outlined text-title-md text-primary"
+              class="fc-manual-refresh-btn inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60">
+              <span class="fc-manual-refresh-icon material-symbols-outlined text-body-lg text-primary"
                 aria-hidden="true">refresh</span>
-              <span data-design-text-token="label-lg" class="fc-manual-refresh-text font-label text-label-lg">Manual
+              <span data-design-text-token="label-lg" class="fc-manual-refresh-text font-label text-label-md">Manual
                 Refresh</span>
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
-            <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">event_repeat</span>
-            <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5">
+          <div
+            class="flex items-center gap-2 rounded bg-surface-container/60 border border-outline-variant/60 px-3 py-2">
+            <span class="material-symbols-outlined text-secondary text-body-lg shrink-0" aria-hidden="true">event_repeat</span>
+            <div class="min-w-0">
               <span data-design-text-token="label-md"
-                class="font-label text-label-md text-on-surface-variant block">Schedule Cadence</span>
+                class="font-label text-label-sm text-on-surface-variant block truncate">Schedule Cadence</span>
               <span id="sched-cadence" data-design-text-token="mono-md"
-                class="font-mono text-mono-md text-on-surface tabular-nums">Weekly</span>
+                class="font-mono text-mono-sm text-on-surface tabular-nums">Weekly</span>
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
-            <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">upcoming</span>
-            <div>
+          <div
+            class="flex items-center gap-2 rounded bg-surface-container/60 border border-outline-variant/60 px-3 py-2">
+            <span class="material-symbols-outlined text-secondary text-body-lg shrink-0" aria-hidden="true">upcoming</span>
+            <div class="min-w-0">
               <span data-design-text-token="label-md"
-                class="font-label text-label-md text-on-surface-variant block">Next Scheduled Refresh</span>
+                class="font-label text-label-sm text-on-surface-variant block truncate">Next Scheduled Refresh</span>
               <span id="sched-next-refresh" data-design-text-token="mono-md"
-                class="font-mono text-mono-md text-on-surface tabular-nums">Loading...</span>
+                class="font-mono text-mono-sm text-on-surface tabular-nums">Loading...</span>
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
-            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true"
+          <div
+            class="flex items-center gap-2 rounded bg-surface-container/60 border border-outline-variant/60 px-3 py-2">
+            <span class="material-symbols-outlined text-primary text-body-lg shrink-0" aria-hidden="true"
               style="font-variation-settings: 'FILL' 1;">task_alt</span>
-            <div>
+            <div class="min-w-0">
               <span data-design-text-token="label-md"
-                class="font-label text-label-md text-on-surface-variant block">Pipeline Health</span>
+                class="font-label text-label-sm text-on-surface-variant block truncate">Pipeline Health</span>
               <span id="sched-health" data-design-text-token="mono-md"
-                class="font-mono text-mono-md text-success tabular-nums">Checking...</span>
+                class="font-mono text-mono-sm text-success tabular-nums">Checking...</span>
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
-            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">verified</span>
-            <div>
+          <div
+            class="flex items-center gap-2 rounded bg-surface-container/60 border border-outline-variant/60 px-3 py-2">
+            <span class="material-symbols-outlined text-primary text-body-lg shrink-0" aria-hidden="true">verified</span>
+            <div class="min-w-0">
               <span data-design-text-token="label-md"
-                class="font-label text-label-md text-on-surface-variant block">Data Freshness</span>
+                class="font-label text-label-sm text-on-surface-variant block truncate">Data Freshness</span>
               <span id="sched-data-freshness" data-design-text-token="mono-md"
-                class="font-mono text-mono-md text-on-surface tabular-nums">Checking...</span>
+                class="font-mono text-mono-sm text-on-surface tabular-nums">Checking...</span>
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
-            <span class="material-symbols-outlined text-on-surface-variant text-title-lg"
+          <div
+            class="flex items-center gap-2 rounded bg-surface-container/60 border border-outline-variant/60 px-3 py-2">
+            <span class="material-symbols-outlined text-on-surface-variant text-body-lg shrink-0"
               aria-hidden="true">history</span>
-            <div>
+            <div class="min-w-0">
               <span data-design-text-token="label-md"
-                class="font-label text-label-md text-on-surface-variant block">Last Successful Refresh</span>
+                class="font-label text-label-sm text-on-surface-variant block truncate">Last Successful Refresh</span>
               <span data-design-text-token="mono-md" id="last-success-ts"
-                class="font-mono text-mono-md text-on-surface tabular-nums">Loading...</span>
+                class="font-mono text-mono-sm text-on-surface tabular-nums">Loading...</span>
             </div>
           </div>
 
-          <div class="flex items-center gap-gutter-sm rounded bg-surface-container/60 border border-outline-variant/60 px-gutter-md py-gutter-sm">
-            <span id="sched-log-icon" class="material-symbols-outlined text-warning text-title-lg"
+          <div
+            class="flex items-center gap-2 rounded bg-surface-container/60 border border-outline-variant/60 px-3 py-2">
+            <span id="sched-log-icon" class="material-symbols-outlined text-warning text-body-lg shrink-0"
               aria-hidden="true">fact_check</span>
             <div class="min-w-0">
               <span data-design-text-token="label-md"
-                class="font-label text-label-md text-on-surface-variant block">Recent Refresh Log</span>
+                class="font-label text-label-sm text-on-surface-variant block truncate">Recent Refresh Log</span>
               <span id="sched-recent-log" data-design-text-token="mono-md"
-                class="font-mono text-mono-md text-on-surface tabular-nums break-words block">Loading...</span>
+                class="font-mono text-[11px] text-on-surface tabular-nums break-words block">Loading...</span>
             </div>
           </div>
         </div>
-        <div id="sched-history-list" class="text-body-sm text-on-surface-variant font-mono border-t border-outline-variant/60 pt-gutter-sm hidden"></div>
+        <div id="sched-history-list"
+          class="text-[11px] text-on-surface-variant font-mono border-t border-outline-variant/60 pt-2 max-h-[84px] overflow-y-auto hidden">
+        </div>
       </section>
 
     </main>
@@ -776,19 +868,35 @@
     <footer class="border-t border-outline-variant bg-surface-container-low/60">
       <div
         class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
-        <div class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">FundCompare &ndash;
-            Mutual Fund Comparison Platform</span>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
-            &ldquo;Making mutual fund information easier to understand through transparent, factual, and source-based
-            comparisons.&rdquo;
-          </p>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-md bg-primary-container/60 border border-primary/40 flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="2.5" y1="20.5" x2="21.5" y2="20.5" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"></line>
+              <rect x="3.5" y="15" width="3" height="4.5" rx="0.5" fill="#10B981"></rect>
+              <rect x="8.2" y="12.2" width="3" height="7.3" rx="0.5" fill="#10B981"></rect>
+              <rect x="12.9" y="13" width="3" height="6.5" rx="0.5" fill="#10B981"></rect>
+              <rect x="17.6" y="8.5" width="3" height="11" rx="0.5" fill="#10B981"></rect>
+              <path d="M3 11.5L9.5 6.8L13.5 9.6L20.5 3.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M16.5 3.5H20.8V7.8" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">FundCompare &ndash;
+              Mutual Fund Comparison Platform</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              &ldquo;Making mutual fund information easier to understand through transparent, factual, and source-based
+              comparisons.&rdquo;
+            </p>
+          </div>
         </div>
         <span data-design-text-token="mono-sm"
           class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">FundCompare • Groww
           Verified</span>
       </div>
     </footer>
+    </div>
 
   </div>
 
@@ -1275,77 +1383,226 @@
 
       function renderCharts(selected) {
         if (!selected.length) return;
-        const barColors = ['bg-primary', 'bg-secondary', 'bg-on-primary-container'];
+        const seriesPalette = [
+          { stroke: '#10B981', fill: 'rgba(16, 185, 129, 0.22)', dotClass: 'bg-emerald-400', text: '#6FFBBE' },
+          { stroke: '#2563EB', fill: 'rgba(37, 99, 235, 0.20)', dotClass: 'bg-blue-500', text: '#93C5FD' },
+          { stroke: '#8B5CF6', fill: 'rgba(139, 92, 246, 0.20)', dotClass: 'bg-violet-400', text: '#DDD6FE' },
+        ];
 
         returnsLegendEl.innerHTML = selected.map((f, i) => `
           <div class="inline-flex items-center gap-gutter-xs">
-            <span class="w-3 h-3 rounded-sm ${barColors[i]}" aria-hidden="true"></span>
+            <span class="w-3 h-3 rounded-full" style="background:${seriesPalette[i].stroke}; box-shadow:0 0 8px ${seriesPalette[i].stroke};" aria-hidden="true"></span>
             <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">${escapeHtml(f.fund_name)}</span>
           </div>
         `).join('');
 
-        const periods = [
-          { label: '1Y Return', key: 'return_1y_pct' },
-          { label: '3Y Return', key: 'return_3y_pct' },
-          { label: '5Y Return', key: 'return_5y_pct' },
-        ];
-        const numericReturns = selected.flatMap((f) => [
-          numOrNull(f.return_1y_pct) || 0,
-          numOrNull(f.return_3y_pct) || 0,
-          numOrNull(f.return_5y_pct) || 0,
-        ]);
-        const maxRet = Math.max(25, ...numericReturns);
+        // Smooth cubic bezier SVG path builder over non-null points
+        const buildSmoothPath = (pts) => {
+          if (!pts.length) return '';
+          if (pts.length === 1) return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+          let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[i];
+            const p1 = pts[i + 1];
+            const cx = ((p0.x + p1.x) / 2).toFixed(1);
+            d += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+          }
+          return d;
+        };
 
-        returnsBodyEl.innerHTML = periods.map((p) => `
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">${p.label}</span>
-            <div class="flex flex-col gap-gutter-xs">
-              ${selected.map((f, i) => {
-          const val = numOrNull(f[p.key]);
-          const widthPct = val !== null ? Math.max(6, Math.round((Math.max(0, val) / maxRet) * 100)) : 0;
+        // 1. Returns Smooth Area/Line Chart (uses real 1M, 3M, 6M, 1Y, 3Y, 5Y Groww metrics)
+        const periods = [
+          { label: '1M', full: '1M Return', key: 'return_1m_pct' },
+          { label: '3M', full: '3M Return', key: 'return_3m_pct' },
+          { label: '6M', full: '6M Return', key: 'return_6m_pct' },
+          { label: '1Y', full: '1Y Return', key: 'return_1y_pct' },
+          { label: '3Y', full: '3Y Return', key: 'return_3y_pct' },
+          { label: '5Y', full: '5Y Return', key: 'return_5y_pct' },
+        ];
+        const allRetVals = selected.flatMap((f) => periods.map((p) => numOrNull(f[p.key])).filter((v) => v !== null));
+        const minRet = Math.min(0, ...(allRetVals.length ? allRetVals : [0]));
+        const maxRet = Math.max(25, ...(allRetVals.length ? allRetVals : [25]));
+        const retSpan = Math.max(10, maxRet - minRet);
+
+        const W = 560, H = 220, padL = 46, padR = 24, padT = 26, padB = 30;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const xAt = (idx, total) => padL + (total <= 1 ? plotW / 2 : (idx / (total - 1)) * plotW);
+        const yAtRet = (val) => padT + (1 - (val - minRet) / retSpan) * plotH;
+
+        const retGridTicks = [0, 0.33, 0.66, 1].map((t) => minRet + t * retSpan);
+        const retGridSvg = retGridTicks.map((tv) => {
+          const y = yAtRet(tv).toFixed(1);
           return `
-                  <div tabindex="0"
-                    class="fc-chart-bar-row grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] items-center gap-gutter-sm rounded px-1 py-0.5 hover:bg-surface-container-high/50 focus:outline-none focus:ring-1 focus:ring-secondary transition-colors"
-                    data-tt-fund="${escapeHtml(f.scheme_name)}"
-                    data-tt-metric="${escapeHtml(p.label)}"
-                    data-tt-value="${val !== null ? `${val.toFixed(2)}%` : 'Not Available'}"
-                    data-tt-date="${escapeHtml(f.returns_as_of_date || f.last_updated_date)}">
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">${escapeHtml(f.fund_name)}</span>
-                    <div class="h-3 rounded-full bg-surface-container-highest overflow-hidden">
-                      ${val !== null ? `<div class="fc-bar-grow h-full rounded-full ${barColors[i]}" style="width: ${widthPct}%"></div>` : ''}
-                    </div>
-                    <span data-design-text-token="mono-sm" class="text-right font-mono text-mono-sm text-on-surface tabular-nums min-w-[82px]">
-                      ${val !== null ? `${val.toFixed(2)}%` : 'Not Available'}
-                    </span>
-                  </div>
-                `;
-        }).join('')}
-            </div>
-          </div>
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">${tv.toFixed(0)}%</text>
+          `;
+        }).join('') + periods.map((p, idx) => {
+          const x = xAt(idx, periods.length).toFixed(1);
+          return `
+            <line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="rgba(148,163,184,0.08)" stroke-width="1" />
+            <text x="${x}" y="${H - 8}" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="Instrument Sans, sans-serif">${p.label}</text>
+          `;
+        }).join('');
+
+        const retGrads = selected.map((_, i) => `
+          <linearGradient id="fc-ret-grad-${i}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${seriesPalette[i].stroke}" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="${seriesPalette[i].stroke}" stop-opacity="0.0" />
+          </linearGradient>
         `).join('');
 
-        const terVals = selected.map((f) => numOrNull(f.expense_ratio_pct)).filter((v) => v !== null);
-        const maxTer = Math.max(1.2, ...terVals);
-        expenseBodyEl.innerHTML = selected.map((f, i) => {
-          const ter = numOrNull(f.expense_ratio_pct);
-          const widthPct = ter !== null ? Math.max(8, Math.round((ter / maxTer) * 100)) : 0;
-          return `
-            <div tabindex="0"
-              class="fc-chart-bar-row flex flex-col gap-gutter-xs rounded p-1.5 hover:bg-surface-container-high/50 focus:outline-none focus:ring-1 focus:ring-secondary transition-colors"
+        const retSeriesSvg = selected.map((f, i) => {
+          const pal = seriesPalette[i];
+          const pts = periods.map((p, idx) => {
+            const v = numOrNull(f[p.key]);
+            return v === null ? null : { x: xAt(idx, periods.length), y: yAtRet(v), v, p };
+          }).filter(Boolean);
+          if (!pts.length) return '';
+          const linePath = buildSmoothPath(pts);
+          const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(H - padB).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(H - padB).toFixed(1)} Z`;
+          const lastPt = pts[pts.length - 1];
+          const badgeW = 60, badgeH = 22;
+          const bx = Math.min(W - padR - badgeW + 6, Math.max(padL, lastPt.x - badgeW / 2));
+          const by = Math.max(4, lastPt.y - 30);
+
+          const dotsSvg = pts.map((pt) => `
+            <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4"
+              fill="${pal.stroke}" stroke="#0B0F19" stroke-width="1.5"
+              class="fc-chart-bar-row cursor-pointer hover:r-6"
+              tabindex="0"
+              style="filter: drop-shadow(0 0 6px ${pal.stroke});"
               data-tt-fund="${escapeHtml(f.scheme_name)}"
-              data-tt-metric="Expense Ratio (Direct Plan)"
-              data-tt-value="${ter !== null ? `${ter.toFixed(2)}%` : 'Not Available'}"
-              data-tt-date="${escapeHtml(f.expense_ratio_as_of_date || f.last_updated_date)}">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface break-words">${escapeHtml(f.scheme_name)}</span>
-                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">${ter !== null ? `${ter.toFixed(2)}%` : 'Not Available'}</span>
-              </div>
-              <div class="w-full h-4 rounded-full bg-surface-container-highest overflow-hidden">
-                ${ter !== null ? `<div class="fc-bar-grow h-full rounded-full ${barColors[i]}" style="width: ${widthPct}%"></div>` : ''}
-              </div>
+              data-tt-metric="${escapeHtml(pt.p.full)}"
+              data-tt-value="${pt.v.toFixed(2)}%"
+              data-tt-date="${escapeHtml(f.returns_as_of_date || f.last_updated_date)}" />
+          `).join('');
+
+          const calloutSvg = `
+            <g transform="translate(${bx.toFixed(1)}, ${by.toFixed(1)})">
+              <rect width="${badgeW}" height="${badgeH}" rx="7" fill="#121726" stroke="${pal.stroke}" stroke-opacity="0.55" stroke-width="1" />
+              <text x="${badgeW / 2}" y="15" text-anchor="middle" fill="#EEF0FF" font-size="11" font-weight="600" font-family="Spline Sans Mono, monospace">${lastPt.v.toFixed(2)}%</text>
+            </g>
+          `;
+          return `
+            <path d="${areaPath}" fill="url(#fc-ret-grad-${i})" />
+            <path d="${linePath}" fill="none" stroke="${pal.stroke}" stroke-width="2.5" stroke-linecap="round" style="filter: drop-shadow(0 0 6px ${pal.fill});" />
+            ${dotsSvg}
+            ${calloutSvg}
+          `;
+        }).join('');
+
+        const retCompactPills = selected.map((f, i) => {
+          const pal = seriesPalette[i];
+          const r1 = numOrNull(f.return_1y_pct);
+          const r3 = numOrNull(f.return_3y_pct);
+          const r5 = numOrNull(f.return_5y_pct);
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded bg-surface-container-low/70 border border-outline-variant/60 px-2.5 py-1.5 text-[11px]">
+              <span class="font-label font-semibold truncate" style="color:${pal.text};">${escapeHtml(f.fund_name)}</span>
+              <span class="font-mono text-on-surface-variant tabular-nums">
+                1Y: <strong class="text-on-surface">${r1 !== null ? `${r1.toFixed(2)}%` : 'Not Available'}</strong> ·
+                3Y: <strong class="text-on-surface">${r3 !== null ? `${r3.toFixed(2)}%` : 'Not Available'}</strong> ·
+                5Y: <strong class="text-on-surface">${r5 !== null ? `${r5.toFixed(2)}%` : 'Not Available'}</strong>
+              </span>
             </div>
           `;
         }).join('');
+
+        returnsBodyEl.innerHTML = `
+          <div class="w-full rounded-md bg-[#0B101C]/80 border border-outline-variant/50 p-2">
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible" role="img" aria-label="Returns Comparison Area Chart">
+              <defs>${retGrads}</defs>
+              ${retGridSvg}
+              ${retSeriesSvg}
+            </svg>
+          </div>
+          <div class="flex flex-col gap-1.5 mt-1">${retCompactPills}</div>
+        `;
+
+        // 2. Expense Ratio Smooth Area/Line Chart on matching dark grid
+        const terVals = selected.map((f) => numOrNull(f.expense_ratio_pct)).filter((v) => v !== null);
+        const maxTer = Math.max(1.2, ...(terVals.length ? terVals : [1.2]));
+        const terH = 200, terPadT = 28, terPadB = 34;
+        const terPlotH = terH - terPadT - terPadB;
+        const yAtTer = (val) => terPadT + (1 - val / maxTer) * terPlotH;
+
+        const terTicks = [0, 0.33, 0.66, 1].map((t) => t * maxTer);
+        const terGridSvg = terTicks.map((tv) => {
+          const y = yAtTer(tv).toFixed(1);
+          return `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">${tv.toFixed(2)}%</text>
+          `;
+        }).join('') + selected.map((f, idx) => {
+          const x = xAt(idx, selected.length).toFixed(1);
+          const shortName = escapeHtml(f.fund_name.replace(/^HDFC\s+/i, ''));
+          return `
+            <line x1="${x}" y1="${terPadT}" x2="${x}" y2="${terH - terPadB}" stroke="rgba(148,163,184,0.08)" stroke-width="1" />
+            <text x="${x}" y="${terH - 10}" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="Instrument Sans, sans-serif">${shortName}</text>
+          `;
+        }).join('');
+
+        const terPts = selected.map((f, idx) => {
+          const ter = numOrNull(f.expense_ratio_pct);
+          return ter === null ? null : { x: xAt(idx, selected.length), y: yAtTer(ter), v: ter, f, i: idx };
+        }).filter(Boolean);
+
+        const terCurvePath = buildSmoothPath(terPts);
+        const terAreaPath = terPts.length
+          ? `${terCurvePath} L ${terPts[terPts.length - 1].x.toFixed(1)} ${(terH - terPadB).toFixed(1)} L ${terPts[0].x.toFixed(1)} ${(terH - terPadB).toFixed(1)} Z`
+          : '';
+
+        const terPointsSvg = terPts.map((pt) => {
+          const pal = seriesPalette[pt.i];
+          const badgeW = 56, badgeH = 22;
+          const bx = Math.min(W - padR - badgeW + 6, Math.max(padL, pt.x - badgeW / 2));
+          const by = Math.max(4, pt.y - 30);
+          return `
+            <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5"
+              fill="${pal.stroke}" stroke="#0B0F19" stroke-width="2"
+              class="fc-chart-bar-row cursor-pointer"
+              tabindex="0"
+              style="filter: drop-shadow(0 0 8px ${pal.stroke});"
+              data-tt-fund="${escapeHtml(pt.f.scheme_name)}"
+              data-tt-metric="Expense Ratio (Direct Plan)"
+              data-tt-value="${pt.v.toFixed(2)}%"
+              data-tt-date="${escapeHtml(pt.f.expense_ratio_as_of_date || pt.f.last_updated_date)}" />
+            <g transform="translate(${bx.toFixed(1)}, ${by.toFixed(1)})">
+              <rect width="${badgeW}" height="${badgeH}" rx="7" fill="#121726" stroke="${pal.stroke}" stroke-opacity="0.55" stroke-width="1" />
+              <text x="${badgeW / 2}" y="15" text-anchor="middle" fill="#EEF0FF" font-size="11" font-weight="600" font-family="Spline Sans Mono, monospace">${pt.v.toFixed(2)}%</text>
+            </g>
+          `;
+        }).join('');
+
+        const terSummaryPills = selected.map((f, i) => {
+          const ter = numOrNull(f.expense_ratio_pct);
+          const pal = seriesPalette[i];
+          return `
+            <div class="flex items-center justify-between gap-2 rounded bg-surface-container-low/70 border border-outline-variant/60 px-2.5 py-1.5 text-[11px]">
+              <span class="font-label font-semibold truncate" style="color:${pal.text};">${escapeHtml(f.scheme_name)}</span>
+              <span class="font-mono text-on-surface tabular-nums shrink-0">${ter !== null ? `${ter.toFixed(2)}%` : 'Not Available'}</span>
+            </div>
+          `;
+        }).join('');
+
+        expenseBodyEl.innerHTML = `
+          <div class="w-full rounded-md bg-[#0B101C]/80 border border-outline-variant/50 p-2">
+            <svg viewBox="0 0 ${W} ${terH}" class="w-full h-auto overflow-visible" role="img" aria-label="Expense Ratio Area Chart">
+              <defs>
+                <linearGradient id="fc-ter-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="#2563EB" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              ${terGridSvg}
+              ${terAreaPath ? `<path d="${terAreaPath}" fill="url(#fc-ter-grad)" />` : ''}
+              ${terCurvePath ? `<path d="${terCurvePath}" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" style="filter: drop-shadow(0 0 6px rgba(16,185,129,0.4));" />` : ''}
+              ${terPointsSvg}
+            </svg>
+          </div>
+          <div class="flex flex-col gap-1.5 mt-1">${terSummaryPills}</div>
+        `;
 
         document.querySelectorAll('.fc-chart-bar-row').forEach((row) => {
           const showTip = (clientX, clientY) => {
@@ -1827,14 +2084,186 @@
         bubble.className = isUser
           ? 'rounded bg-primary-container/30 border border-primary/40 px-gutter-md py-gutter-sm self-end max-w-3xl'
           : 'rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm';
+        const listenBtnHtml = !isUser
+          ? `<button type="button" class="agent-speak-btn inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-label-sm text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors">
+               <span class="material-symbols-outlined text-body-sm" aria-hidden="true">volume_up</span>
+               <span>Listen</span>
+             </button>`
+          : '';
         bubble.innerHTML = `
-          <span class="font-label text-label-sm ${isUser ? 'text-primary' : 'text-secondary'} block mb-gutter-xs">${isUser ? 'You' : 'FundCompare AI Agent'}</span>
+          <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+            <span class="font-label text-label-sm ${isUser ? 'text-primary' : 'text-secondary'}">${isUser ? 'You' : 'FundCompare AI Agent'}</span>
+            ${listenBtnHtml}
+          </div>
           <div class="font-body text-body-md text-on-surface break-words space-y-1.5">${htmlBody}</div>
           ${stepsHtml}
           ${srcHtml}
         `;
+        if (!isUser) {
+          const speakBtn = bubble.querySelector('.agent-speak-btn');
+          if (speakBtn) {
+            speakBtn.addEventListener('click', () => speakAgentText(bubble.dataset.rawText || bubble.innerText));
+          }
+        }
         agentMessagesEl.appendChild(bubble);
         agentMessagesEl.scrollTop = agentMessagesEl.scrollHeight;
+        return bubble;
+      }
+
+      // Voice Assistant Agent (Web Speech API STT + SpeechSynthesis TTS)
+      const voiceBtn = document.getElementById('agent-voice-btn');
+      const voiceIcon = document.getElementById('agent-voice-icon');
+      const voiceBtnText = document.getElementById('agent-voice-btn-text');
+      const voiceStatusEl = document.getElementById('agent-voice-status');
+      const voiceTtsToggle = document.getElementById('agent-voice-tts-toggle');
+      const voiceTtsIcon = document.getElementById('agent-voice-tts-icon');
+      const voiceTtsLabel = document.getElementById('agent-voice-tts-label');
+      const voiceStopBtn = document.getElementById('agent-voice-stop-btn');
+
+      let voiceTtsEnabled = true;
+      let isListening = false;
+      let activeRecognition = null;
+
+      function setVoiceStatus(msg, tone = 'info') {
+        if (!voiceStatusEl) return;
+        if (!msg) {
+          voiceStatusEl.classList.add('hidden');
+          voiceStatusEl.textContent = '';
+          return;
+        }
+        voiceStatusEl.classList.remove('hidden', 'text-secondary', 'text-error', 'text-primary');
+        voiceStatusEl.classList.add(tone === 'error' ? 'text-error' : tone === 'active' ? 'text-primary' : 'text-secondary');
+        voiceStatusEl.textContent = msg;
+      }
+
+      function stopAgentSpeech() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (voiceStopBtn) voiceStopBtn.classList.add('hidden');
+      }
+
+      function cleanTextForSpeech(rawText) {
+        return String(rawText || '')
+          .replace(/https?:\/\/[^\s\)\]]+/g, 'verified Groww source')
+          .replace(/[*_`#>|]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function speakAgentText(rawText) {
+        if (!('speechSynthesis' in window)) {
+          setVoiceStatus('Voice playback is not supported in this browser.', 'error');
+          return;
+        }
+        const spoken = cleanTextForSpeech(rawText);
+        if (!spoken) return;
+        stopAgentSpeech();
+        const utter = new SpeechSynthesisUtterance(spoken);
+        utter.lang = 'en-IN';
+        utter.rate = 1.0;
+        utter.onstart = () => {
+          if (voiceStopBtn) voiceStopBtn.classList.remove('hidden');
+          setVoiceStatus('Speaking Agentic AI response...', 'active');
+        };
+        utter.onend = () => {
+          if (voiceStopBtn) voiceStopBtn.classList.add('hidden');
+          if (!isListening) setVoiceStatus('');
+        };
+        utter.onerror = () => {
+          if (voiceStopBtn) voiceStopBtn.classList.add('hidden');
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      if (voiceTtsToggle) {
+        voiceTtsToggle.addEventListener('click', () => {
+          voiceTtsEnabled = !voiceTtsEnabled;
+          voiceTtsToggle.setAttribute('aria-pressed', String(voiceTtsEnabled));
+          if (voiceTtsIcon) voiceTtsIcon.textContent = voiceTtsEnabled ? 'volume_up' : 'volume_off';
+          if (voiceTtsLabel) voiceTtsLabel.textContent = voiceTtsEnabled ? 'Voice Reply: On' : 'Voice Reply: Off';
+          voiceTtsToggle.className = voiceTtsEnabled
+            ? 'inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-primary-container border border-primary/40 text-label-sm text-on-primary-container hover:border-primary transition-colors'
+            : 'inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-label-sm text-on-surface-variant hover:text-on-surface transition-colors';
+          if (!voiceTtsEnabled) stopAgentSpeech();
+        });
+      }
+
+      if (voiceStopBtn) {
+        voiceStopBtn.addEventListener('click', () => {
+          stopAgentSpeech();
+          setVoiceStatus('');
+        });
+      }
+
+      if (voiceBtn) {
+        voiceBtn.addEventListener('click', () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            setVoiceStatus('Voice input requires Chrome, Edge, or a browser with Web Speech API support.', 'error');
+            return;
+          }
+          if (isListening && activeRecognition) {
+            activeRecognition.stop();
+            return;
+          }
+          stopAgentSpeech();
+          const recognition = new SpeechRec();
+          recognition.lang = 'en-IN';
+          recognition.interimResults = true;
+          recognition.maxAlternatives = 1;
+          activeRecognition = recognition;
+          let finalTranscript = '';
+
+          recognition.onstart = () => {
+            isListening = true;
+            voiceBtn.setAttribute('aria-pressed', 'true');
+            voiceBtn.classList.add('border-primary', 'bg-primary-container', 'text-on-primary-container');
+            if (voiceIcon) voiceIcon.textContent = 'graphic_eq';
+            if (voiceBtnText) voiceBtnText.textContent = 'Listening...';
+            setVoiceStatus('Listening... Speak your mutual fund question now.', 'active');
+          };
+
+          recognition.onresult = (event) => {
+            let interim = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const transcript = event.results[i][0].transcript;
+              if (event.results[i].isFinal) {
+                finalTranscript += transcript + ' ';
+              } else {
+                interim += transcript;
+              }
+            }
+            const preview = (finalTranscript + interim).trim();
+            if (preview) {
+              agentInputEl.value = preview;
+              setVoiceStatus(`Heard: "${preview}"`, 'active');
+            }
+          };
+
+          recognition.onerror = (event) => {
+            setVoiceStatus(`Voice input error: ${event.error || 'microphone unavailable'}.`, 'error');
+          };
+
+          recognition.onend = () => {
+            isListening = false;
+            activeRecognition = null;
+            voiceBtn.setAttribute('aria-pressed', 'false');
+            voiceBtn.classList.remove('border-primary', 'bg-primary-container', 'text-on-primary-container');
+            if (voiceIcon) voiceIcon.textContent = 'mic';
+            if (voiceBtnText) voiceBtnText.textContent = 'Voice';
+            const spokenQuery = (finalTranscript || agentInputEl.value).trim();
+            if (spokenQuery) {
+              agentInputEl.value = '';
+              setVoiceStatus(`Asking Agent: "${spokenQuery}"`, 'info');
+              runAgentQuestion(spokenQuery, false, { spokenInput: true });
+            } else {
+              setVoiceStatus('');
+            }
+          };
+
+          recognition.start();
+        });
       }
 
       function isAgentIntentQuery(q) {
@@ -1843,7 +2272,7 @@
           && !/\bcompare\b/.test(low);
       }
 
-      async function runAgentQuestion(questionText, scrollToAgent = false) {
+      async function runAgentQuestion(questionText, scrollToAgent = false, opts = {}) {
         const q = (questionText || '').trim();
         if (!q) return;
 
@@ -1871,9 +2300,14 @@
           agentModelPillEl.className = isAgentLive
             ? 'font-label text-label-md text-on-primary-container px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-primary/40'
             : 'font-label text-label-md text-on-warning-container px-gutter-sm py-gutter-xs rounded-full bg-warning-container border border-warning/40';
-          appendAgentBubble('assistant', formatSafeSummaryHtml(answerText), data.steps_taken || [], data.sources || []);
+          const assistantBubble = appendAgentBubble('assistant', formatSafeSummaryHtml(answerText), data.steps_taken || [], data.sources || []);
+          assistantBubble.dataset.rawText = answerText;
           state.agentHistory.push({ role: 'user', content: q });
           state.agentHistory.push({ role: 'assistant', content: answerText });
+
+          if (voiceTtsEnabled && opts.spokenInput) {
+            speakAgentText(answerText);
+          }
 
           if (scrollToAgent) {
             document.getElementById('agentic-ai-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1983,6 +2417,9 @@
       const agentClearBtn = document.getElementById('agent-clear-btn');
       if (agentClearBtn) {
         agentClearBtn.addEventListener('click', () => {
+          stopAgentSpeech();
+          if (isListening && activeRecognition) activeRecognition.stop();
+          setVoiceStatus('');
           state.agentHistory = [];
           agentMessagesEl.innerHTML = `
             <div class="rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
@@ -1996,14 +2433,41 @@
       }
 
       const mobileNavToggle = document.getElementById('mobile-nav-toggle');
-      const quickNavEl = document.getElementById('quick-nav');
-      if (mobileNavToggle && quickNavEl) {
+      const dashboardSidebar = document.getElementById('dashboard-sidebar');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+
+      function setSidebarOpen(isOpen) {
+        if (!dashboardSidebar) return;
+        dashboardSidebar.classList.toggle('-translate-x-full', !isOpen);
+        dashboardSidebar.classList.toggle('translate-x-0', isOpen);
+        dashboardSidebar.setAttribute('aria-hidden', String(!isOpen));
+        if (sidebarBackdrop) sidebarBackdrop.classList.toggle('hidden', !isOpen);
+        if (mobileNavToggle) mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      if (mobileNavToggle && dashboardSidebar) {
         mobileNavToggle.addEventListener('click', () => {
-          const open = quickNavEl.classList.toggle('hidden');
-          quickNavEl.classList.toggle('flex', !open);
-          mobileNavToggle.setAttribute('aria-expanded', String(!open));
+          const isCurrentlyClosed = dashboardSidebar.classList.contains('-translate-x-full');
+          setSidebarOpen(isCurrentlyClosed);
         });
       }
+      if (sidebarCloseBtn) {
+        sidebarCloseBtn.addEventListener('click', () => setSidebarOpen(false));
+      }
+      if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+      }
+      if (dashboardSidebar) {
+        dashboardSidebar.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setSidebarOpen(false));
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dashboardSidebar && !dashboardSidebar.classList.contains('-translate-x-full')) {
+          setSidebarOpen(false);
+        }
+      });
 
       if ('IntersectionObserver' in window) {
         const navPills = document.querySelectorAll('.nav-pill');

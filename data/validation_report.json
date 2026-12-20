@@ -1,19 +1,12 @@
 {
   "dataset_name": "FundCompare Groww Mutual Funds Dataset",
-  "last_updated_date": "2026-12-10",
-  "last_updated_timestamp": "2026-12-10T18:07:18+05:30",
+  "last_updated_date": "2026-12-20",
+  "last_updated_timestamp": "2026-12-20T15:13:39+05:30",
   "supplied_url_count": 5,
-  "unique_loaded_funds_count": 4,
+  "unique_loaded_funds_count": 5,
   "expected_unique_funds_count": 5,
-  "duplicate_urls_detected": [
-    {
-      "slot": 5,
-      "url": "https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth",
-      "duplicate_of_slot": 4,
-      "status": "Excluded (Duplicate URL - Replacement Pending)"
-    }
-  ],
-  "fund_5_status": "Pending \u2014 supplied URL duplicates Mutual Fund 4",
+  "duplicate_urls_detected": [],
+  "fund_5_status": "Loaded",
   "all_loaded_funds_unique": true,
   "missing_value_representation": "Not Available",
   "currency_unit_nav_sip_lumpsum": "INR",
@@ -58,6 +51,17 @@
       "source_url": "https://groww.in/mutual-funds/hdfc-short-term-fund-direct-plan-growth",
       "missing_fields": [],
       "missing_count": 0
+    },
+    {
+      "fund_id": "nippon-india-small-cap-fund-direct-growth",
+      "scheme_name": "Nippon India Small Cap Fund Direct Growth",
+      "scheme_code": "118778",
+      "isin": "INF204K01K15",
+      "source_url": "https://groww.in/mutual-funds/nippon-india-small-cap-fund-direct-growth",
+      "missing_fields": [
+        "min_lumpsum_inr"
+      ],
+      "missing_count": 1
     }
   ]
 }
